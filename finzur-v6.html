@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FinZür — De la deuda al patrimonio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════════════
+   DESIGN SYSTEM — FinZür
+════════════════════════════════════════════ */
+:root {
+  --green:      #034837;
+  --green-dark: #022d22;
+  --green-mid:  #055a44;
+  --beige:      #CCC5B1;
+  --beige-lt:   #E8E3D9;
+  --slate:      #A0B0B5;
+  --mint:       #2DD4A3;
+  --mint-dark:  #1aaf84;
+  --bg:         #F8F7F3;
+  --white:      #FFFFFF;
+  --dark:       #1A1A18;
+  --text:       #18302A;
+  --muted:      #5E7A72;
+  --border:     #DDD8CE;
+  --border-lt:  #EDEAE4;
+  --red:        #E05C5C;
+
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-body:    'Inter', system-ui, sans-serif;
+
+  --r-sm:  8px;
+  --r-md:  14px;
+  --r-lg:  20px;
+  --r-xl:  28px;
+  --r-2xl: 40px;
+
+  --shadow-xs: 0 1px 4px rgba(3,72,55,0.06);
+  --shadow-sm: 0 4px 16px rgba(3,72,55,0.08);
+  --shadow-md: 0 8px 32px rgba(3,72,55,0.12);
+  --shadow-lg: 0 20px 64px rgba(3,72,55,0.15);
+
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--ff-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: var(--ff-body); cursor: pointer; }
+input, select, textarea { font-family: var(--ff-body); }
+
+/* ── LAYOUT ── */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+.container-sm { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+.section { padding: 96px 0; }
+.section-sm { padding: 64px 0; }
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3, h4 { font-family: var(--ff-display); line-height: 1.12; }
+.display-xl {
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.04;
+}
+.display-lg {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+.display-md {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.display-sm {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.body-lg { font-size: 18px; line-height: 1.65; }
+.body-md { font-size: 15px; line-height: 1.6; }
+.body-sm { font-size: 13px; line-height: 1.55; }
+.label-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--mint); margin-bottom: 14px;
+  font-family: var(--ff-body); font-style: normal;
+}
+.label-tag::after {
+  content: ''; flex: 0 0 32px; height: 0.5px;
+  background: var(--mint); opacity: 0.5;
+}
+.label-tag.dark { color: rgba(45,212,163,0.75); }
+.label-tag.dark::after { background: rgba(45,212,163,0.75); }
+em.accent { font-style: italic; color: var(--green); }
+em.mint { font-style: italic; color: var(--mint); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 100px;
+  font-size: 14px; font-weight: 600; border: none;
+  transition: all 0.24s var(--ease); white-space: nowrap;
+}
+.btn-lg { padding: 18px 36px; font-size: 15px; }
+.btn-sm { padding: 10px 20px; font-size: 13px; }
+.btn-primary { background: var(--green); color: var(--white); }
+.btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(3,72,55,0.28); }
+.btn-mint { background: var(--mint); color: var(--dark); font-weight: 700; }
+.btn-mint:hover { background: var(--mint-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,212,163,0.35); }
+.btn-outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+.btn-outline:hover { background: var(--green); color: var(--white); }
+.btn-ghost { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover { background: rgba(255,255,255,0.18); }
+.btn-full { width: 100%; justify-content: center; }
+.btn-arrow::after { content: '→'; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  padding: 36px;
+  transition: all 0.3s var(--ease);
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.card-dark {
+  background: var(--green);
+  border-color: transparent;
+  color: var(--white);
+}
+.card-glass {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: var(--r-xl);
+  padding: 36px;
+}
+
+/* ── CHIPS / BADGES ── */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 100px;
+  font-size: 10px; font-weight: 500;
+  font-family: var(--ff-body); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.chip-mint { background: rgba(45,212,163,0.12); color: var(--mint); border: 1px solid rgba(45,212,163,0.25); }
+.chip-green { background: rgba(3,72,55,0.08); color: var(--green); }
+.chip-beige { background: var(--beige-lt); color: var(--muted); }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border-lt); margin: 32px 0; }
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(248,247,243,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-lt);
+  transition: box-shadow 0.3s;
+}
+#nav.scrolled { box-shadow: var(--shadow-sm); }
+.nav-inner {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+.nav-logo-mark {
+  width: 36px; height: 36px;
+  background: var(--green); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; padding: 5px;
+}
+.nav-logo-name {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700;
+  font-size: 21px; color: var(--green); letter-spacing: -0.5px; font-style: normal;
+}
+.nav-logo-name span { color: var(--mint); }
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+  list-style: none;
+}
+.nav-links li a, .nav-links li button {
+  padding: 8px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 500;
+  color: var(--muted); background: none; border: none;
+  transition: all 0.2s;
+  display: block;
+}
+.nav-links li a:hover, .nav-links li button:hover { color: var(--green); background: rgba(3,72,55,0.06); }
+.nav-links li a.active, .nav-links li button.active { color: var(--green); font-weight: 600; }
+.nav-cta { display: flex; align-items: center; gap: 10px; }
+.nav-hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--green); border-radius: 2px; transition: all 0.3s; }
+
+/* Mobile nav overlay */
+.nav-mobile {
+  display: none; position: fixed;
+  top: 68px; left: 0; right: 0; bottom: 0;
+  background: var(--bg); z-index: 150;
+  flex-direction: column; padding: 32px 28px;
+  gap: 8px;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a, .nav-mobile button {
+  font-size: 20px; font-family: var(--ff-display);
+  font-weight: 600; color: var(--text);
+  padding: 14px 0; border-bottom: 1px solid var(--border-lt);
+  background: none; border-top: none; border-left: none; border-right: none;
+  text-align: left; cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-mobile a:hover, .nav-mobile button:hover { color: var(--mint); }
+
+/* ══════════════════════════════════════════
+   PAGE ROUTER
+══════════════════════════════════════════ */
+.page { display: none; min-height: 100vh; padding-top: 68px; }
+.page.active { display: block; }
+.page-enter { animation: pageIn 0.4s var(--ease) both; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  background: var(--dark);
+  padding: 72px 0 40px;
+  color: rgba(255,255,255,0.5);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 64px;
+}
+.footer-brand p { font-size: 14px; line-height: 1.65; margin-top: 16px; max-width: 280px; }
+.footer-col h5 {
+  font-family: var(--ff-display); font-size: 14px; font-weight: 600;
+  color: rgba(255,255,255,0.85); margin-bottom: 18px; letter-spacing: -0.2px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li button {
+  background: none; border: none; font-size: 13px; color: rgba(255,255,255,0.45);
+  cursor: pointer; padding: 0; transition: color 0.2s; text-align: left;
+}
+.footer-col ul li button:hover { color: var(--mint); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 12px; flex-wrap: wrap; gap: 12px;
+}
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal button { background: none; border: none; font-size: 12px; color: rgba(255,255,255,0.3); cursor: pointer; }
+.footer-legal button:hover { color: var(--mint); }
+
+/* ══════════════════════════════════════════
+   ═══ HOME PAGE ═══
+══════════════════════════════════════════ */
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 100px 0 80px;
+  background: var(--bg);
+}
+.hero-grid {
+  display: grid; grid-template-columns: 55fr 45fr;
+  gap: 64px; align-items: center;
+}
+.hero-eyebrow { margin-bottom: 24px; }
+.hero h1 { margin-bottom: 24px; color: var(--dark); }
+.hero-sub { color: var(--muted); max-width: 500px; margin-bottom: 40px; }
+.hero-cta-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 52px; }
+.hero-trust-row {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding-top: 24px; border-top: 1px solid var(--border-lt);
+}
+.hero-trust-item { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.hero-trust-item .dot { width: 6px; height: 6px; background: var(--mint); border-radius: 50%; }
+
+/* Hero visual */
+.hero-visual { position: relative; }
+.hero-card-main {
+  background: var(--white); border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl); padding: 28px;
+  box-shadow: var(--shadow-lg); position: relative; z-index: 2;
+}
+.hero-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.hero-card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.status-dot { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--mint); }
+.status-dot::before { content: ''; width: 6px; height: 6px; background: var(--mint); border-radius: 50%; animation: blink 1.8s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.hero-card-amount { font-family: var(--ff-display); font-size: 42px; font-weight: 700; color: var(--green); letter-spacing: -2px; line-height: 1; }
+.hero-card-label { font-size: 12px; color: var(--muted); margin-top: 4px; margin-bottom: 22px; }
+.progress-bars { display: flex; flex-direction: column; gap: 12px; }
+.pb-row { display: flex; flex-direction: column; gap: 5px; }
+.pb-meta { display: flex; justify-content: space-between; font-size: 11px; }
+.pb-name { color: var(--muted); font-weight: 500; }
+.pb-val { color: var(--text); font-weight: 600; }
+.pb-track { height: 7px; background: var(--bg); border-radius: 100px; overflow: hidden; }
+.pb-fill { height: 100%; border-radius: 100px; }
+.pb-debt { background: linear-gradient(90deg, var(--green), #0a7055); }
+.pb-save { background: linear-gradient(90deg, var(--mint), #1aaf84); }
+.hero-card-footer { display: flex; justify-content: space-between; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--border-lt); }
+.hcf-stat { text-align: center; }
+.hcf-num { font-family: var(--ff-display); font-size: 18px; font-weight: 700; color: var(--green); }
+.hcf-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+/* Floating badges */
+.fbadge {
+  position: absolute; background: var(--white);
+  border: 1px solid var(--border-lt); border-radius: var(--r-md);
+  padding: 10px 14px; box-shadow: var(--shadow-md);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; color: var(--text);
+  z-index: 3; white-space: nowrap;
+}
+.fbadge-1 { top: -18px; right: -16px; animation: floatA 3.5s ease-in-out infinite; }
+.fbadge-2 { bottom: 30px; left: -24px; animation: floatB 3.5s ease-in-out infinite; }
+@keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+.fbadge-icon { font-size: 16px; }
+/* Hero grid pattern */
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(3,72,55,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(3,72,55,0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+.hero-blob {
+  position: absolute; top: -120px; right: -180px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(45,212,163,0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* ── HOW IT WORKS ── */
+.how-section { background: var(--white); }
+.steps-timeline { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; margin-top: 64px; }
+.steps-timeline::before {
+  content: ''; position: absolute;
+  top: 28px; left: 60px; right: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--mint), var(--beige));
+  z-index: 0;
+}
+.step-item { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+.step-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--green); color: var(--mint);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-display); font-size: 20px; font-weight: 700;
+  margin-bottom: 20px; border: 3px solid var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+.step-item h4 { font-family: var(--ff-display); font-size: 17px; color: var(--dark); margin-bottom: 8px; }
+.step-item p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ══ CALCULATOR v4 — pixel-perfect ══ */
+.calc-section {
+  background: linear-gradient(160deg, #0A1F1A 0%, #034837 60%, #055a44 100%);
+  padding: 96px 0; position: relative; overflow: hidden;
+}
+.calc-section::after {
+  content: ''; position: absolute; bottom: -180px; right: -180px;
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(45,212,163,0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+.calc-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 28px; position: relative; z-index: 1; margin-top: 52px;
+  align-items: start;
+}
+.cpanel {
+  background: rgba(255,255,255,0.07); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px; padding: 28px;
+}
+.cpanel-title {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.15em; color: rgba(255,255,255,0.45); margin-bottom: 20px;
+}
+.c-card-select-wrap { margin-bottom: 14px; }
+.c-select {
+  width: 100%; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px; padding: 12px 32px 12px 13px;
+  font-size: 13px; font-weight: 500; color: var(--white);
+  font-family: var(--ff-body); outline: none; cursor: pointer;
+  appearance: none; transition: border-color .2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center;
+}
+.c-select option { background: #034837; color: #fff; }
+.c-select:focus { border-color: var(--mint); background-color: rgba(255,255,255,0.12); }
+.c-amount-wrap { position: relative; margin-bottom: 14px; }
+.c-amount-prefix {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  font-size: 14px; color: rgba(255,255,255,.35); pointer-events: none; font-weight: 600;
+}
+.c-input {
+  width: 100%; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px; padding: 12px 14px 12px 28px;
+  font-size: 15px; font-weight: 600; color: var(--white);
+  font-family: var(--ff-body); outline: none; transition: border-color .2s;
+}
+.c-input::placeholder { color: rgba(255,255,255,0.22); font-weight: 400; }
+.c-input:focus { border-color: var(--mint); background: rgba(255,255,255,0.12); }
+.c-section-lbl {
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.14em; color: rgba(255,255,255,0.4); margin-bottom: 9px;
+}
+.c-pills-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; }
+.c-pill {
+  padding: 8px 15px; border-radius: 100px;
+  font-size: 12px; font-weight: 500; font-family: var(--ff-body);
+  border: 1.5px solid rgba(255,255,255,0.18);
+  background: transparent; color: rgba(255,255,255,0.55);
+  cursor: pointer; transition: all .2s;
+}
+.c-pill:hover { border-color: rgba(255,255,255,0.4); color: rgba(255,255,255,.9); }
+.c-pill.active { background: var(--mint); color: var(--dark); border-color: var(--mint); font-weight: 700; }
+.c-notice { font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; margin-bottom: 16px; line-height: 1.4; }
+.c-btn {
+  width: 100%; padding: 15px 20px;
+  background: var(--mint); color: var(--dark);
+  border: none; border-radius: 100px;
+  font-size: 15px; font-weight: 500; font-family: var(--ff-body);
+  cursor: pointer; transition: all .25s;
+}
+.c-btn:hover { background: var(--mint-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,212,163,.38); }
+.c-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 340px; text-align: center; gap: 14px;
+}
+.c-placeholder-icon { width: 72px; height: 72px; background: rgba(45,212,163,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.c-placeholder p { font-size: 14px; color: rgba(255,255,255,.3); max-width: 200px; line-height: 1.5; }
+.c-results { display: none; flex-direction: column; }
+.c-results.show { display: flex; }
+.c-savings-banner {
+  background: rgba(45,212,163,0.1); border: 1px solid rgba(45,212,163,0.22);
+  border-radius: 16px; padding: 22px 18px; text-align: center; margin-bottom: 18px;
+}
+.c-sb-line { display: flex; align-items: baseline; justify-content: center; gap: 8px; line-height: 1; }
+.c-sb-amount { font-family: var(--ff-display); font-size: 52px; font-weight: 700; color: var(--mint); letter-spacing: -2.5px; }
+.c-sb-pct { font-family: var(--ff-display); font-size: 26px; font-weight: 600; color: var(--mint); letter-spacing: -0.5px; }
+.c-sb-desc { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 8px; line-height: 1.45; }
+.c-chart { margin-bottom: 18px; background: rgba(0,0,0,0.12); border-radius: 14px; padding: 16px 14px 12px; }
+.c-chart-inner { display: flex; align-items: flex-end; justify-content: center; }
+.c-chart-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.c-chart-bar-wrap { display: flex; align-items: flex-end; justify-content: center; min-height: 200px; width: 100%; padding: 0 12px; }
+.c-chart-bar { width: 100%; border-radius: 9px 9px 0 0; position: relative; display: flex; align-items: flex-start; justify-content: center; padding-top: 9px; transition: height 1.5s cubic-bezier(0.22,1,0.36,1); }
+.c-chart-bar-bank { background: linear-gradient(180deg, #ef7070 0%, #c73535 100%); }
+.c-chart-bar-fz   { background: linear-gradient(180deg, #2DD4A3 0%, #18a87e 100%); }
+.c-chart-rate-badge { background: rgba(0,0,0,0.26); padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.95); white-space: nowrap; }
+.c-chart-name { font-size: 12px; font-weight: 400; color: rgba(248,247,243,.85); text-align: center; margin-top: 10px; margin-bottom: 3px; }
+.c-chart-amount { font-family: var(--ff-display); font-size: 14px; font-weight: 700; text-align: center; }
+.c-chart-amount-bank { color: #f08080; }
+.c-chart-amount-fz   { color: var(--mint); }
+.c-chart-int-lbl { font-size: 10px; color: rgba(255,255,255,.35); text-align: center; margin-top: 2px; }
+.c-vs { flex-shrink: 0; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.25); padding: 0 5px; padding-bottom: 90px; }
+.c-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 13px; }
+.c-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 13px; padding: 14px; }
+.c-stat-num { font-family: var(--ff-display); font-size: 26px; font-weight: 700; color: var(--white); letter-spacing: -1px; }
+.c-stat-num.accent { color: var(--mint); }
+.c-stat-lbl { font-size: 10px; color: rgba(255,255,255,0.38); margin-top: 3px; }
+.c-fund-box { background: rgba(45,212,163,0.08); border: 1px solid rgba(45,212,163,0.18); border-radius: 13px; padding: 15px 17px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.c-fund-icon { font-size: 26px; flex-shrink: 0; }
+.c-fund-amount { font-family: var(--ff-display); font-size: 28px; font-weight: 700; color: var(--mint); letter-spacing: -1px; }
+.c-fund-desc { font-size: 10px; color: rgba(255,255,255,.42); margin-top: 3px; line-height: 1.45; }
+.c-shock { background: rgba(224,92,92,0.1); border: 1px solid rgba(224,92,92,0.25); border-radius: 13px; padding: 14px 16px; margin-bottom: 12px; }
+.c-shock-title { font-size: 11px; font-weight: 700; color: #f08080; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.c-shock-text { font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.55; }
+.c-shock-highlight { font-size: 13px; color: #f08080; font-weight: 700; }
+.c-msg { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 13px; padding: 13px 16px; font-size: 12px; color: rgba(255,255,255,.55); font-style: italic; line-height: 1.5; margin-bottom: 12px; }
+.c-results-cta { width: 100%; padding: 15px 20px; background: var(--mint); color: var(--dark); border: none; border-radius: 100px; font-size: 14px; font-weight: 500; font-family: var(--ff-body); cursor: pointer; transition: all .25s; }
+.c-results-cta:hover { background: var(--mint-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,212,163,.38); }
+/* ─ Timeline ─ */
+.c-timeline-section { margin-top: 40px; position: relative; z-index: 1; display: none; }
+.c-timeline-section.show { display: block; }
+.c-timeline-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,.4); text-align: center; margin-bottom: 28px; }
+.c-timeline { display: grid; grid-template-columns: repeat(5,1fr); position: relative; }
+.c-timeline::before { content: ''; position: absolute; top: 24px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, rgba(45,212,163,.15), var(--mint), rgba(45,212,163,.15)); z-index: 0; }
+.c-tl-item { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6px; position: relative; z-index: 1; }
+.c-tl-node { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 14px; flex-shrink: 0; }
+.c-tl-item.tl-active .c-tl-node { background: var(--green); border-color: var(--mint); box-shadow: 0 0 0 4px rgba(45,212,163,.18); }
+.c-tl-badge { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 12px 8px; width: 100%; }
+.c-tl-item.tl-active .c-tl-badge { background: rgba(45,212,163,.09); border-color: rgba(45,212,163,.22); }
+.c-tl-period { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.38); margin-bottom: 4px; }
+.c-tl-item.tl-active .c-tl-period { color: var(--mint); }
+.c-tl-head { font-family: var(--ff-display); font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); margin-bottom: 6px; line-height: 1.2; }
+.c-tl-debt { font-size: 10px; color: #f08080; font-weight: 600; margin-bottom: 2px; }
+.c-tl-fund { font-size: 10px; color: var(--mint); font-weight: 600; margin-bottom: 4px; }
+.c-tl-desc { font-size: 10px; color: rgba(255,255,255,.35); line-height: 1.45; }
+@media (max-width: 900px) {
+  .calc-grid { grid-template-columns: 1fr; }
+  .c-timeline { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .c-timeline::before { display: none; }
+}
+@media (max-width: 500px) { .c-timeline { grid-template-columns: 1fr; } }
+
+
+/* ── REQUIREMENTS ── */
+.req-section { background: var(--bg); }
+.req-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; }
+.req-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-lg); padding: 28px; }
+.req-icon { font-size: 28px; margin-bottom: 14px; }
+.req-card h4 { font-family: var(--ff-display); font-size: 17px; color: var(--dark); margin-bottom: 8px; }
+.req-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ── COMPARISON ── */
+.comp-section { background: var(--white); }
+.comp-table { margin-top: 56px; border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border-lt); }
+.comp-header { display: grid; grid-template-columns: 2fr 1fr 1fr; background: var(--green); }
+.comp-header-cell { padding: 18px 24px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); }
+.comp-header-cell.highlight { color: var(--mint); }
+.comp-row { display: grid; grid-template-columns: 2fr 1fr 1fr; border-bottom: 1px solid var(--border-lt); }
+.comp-row:last-child { border-bottom: none; }
+.comp-row:nth-child(even) { background: rgba(3,72,55,0.02); }
+.comp-cell { padding: 16px 24px; font-size: 14px; color: var(--text); display: flex; align-items: center; }
+.comp-cell.feature { font-weight: 500; }
+.comp-cell.bad { color: var(--red); }
+.comp-cell.good { color: var(--mint); font-weight: 600; }
+.comp-cell.neutral { color: var(--muted); }
+.check-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+.check-yes { background: rgba(45,212,163,0.12); color: var(--mint); }
+.check-no { background: rgba(224,92,92,0.1); color: var(--red); }
+
+/* ── TESTIMONIALS ── */
+.testi-section { background: var(--green); padding: 96px 0; position: relative; overflow: hidden; }
+.testi-section::before { content: ''; position: absolute; top: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(45,212,163,0.07) 0%, transparent 65%); pointer-events: none; }
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; }
+.testi-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r-xl); padding: 28px; transition: background 0.3s; }
+.testi-card:hover { background: rgba(255,255,255,0.09); }
+.testi-stars { color: #F5C542; font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+.testi-quote { font-family: var(--ff-display); font-size: 16px; font-style: italic; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 20px; }
+.testi-avatar { display: flex; align-items: center; gap: 12px; }
+.testi-av-circle { width: 40px; height: 40px; border-radius: 50%; background: rgba(45,212,163,0.2); display: flex; align-items: center; justify-content: center; font-family: var(--ff-display); font-size: 16px; font-weight: 700; color: var(--mint); }
+.testi-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); }
+.testi-detail { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* ── ECOSYSTEM ── */
+.eco-section { background: var(--bg); }
+.eco-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 56px; }
+.eco-card {
+  border-radius: var(--r-xl); padding: 36px;
+  position: relative; overflow: hidden;
+  transition: all 0.3s var(--ease);
+  border: 1px solid transparent;
+}
+.eco-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.eco-card-1 { background: var(--green); border-color: transparent; }
+.eco-card-2 { background: var(--white); border-color: var(--border-lt); }
+.eco-card-3 { background: var(--dark); border-color: transparent; }
+.eco-num { font-family: var(--ff-display); font-size: 64px; font-weight: 700; opacity: 0.08; position: absolute; top: 10px; right: 20px; line-height: 1; color: var(--white); }
+.eco-card-2 .eco-num { color: var(--green); }
+.eco-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mint); margin-bottom: 14px; }
+.eco-card-title { font-family: var(--ff-display); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.eco-card-2 .eco-card-title { color: var(--dark); }
+.eco-card-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 20px; }
+.eco-card-2 .eco-card-desc { color: var(--muted); }
+.eco-features { display: flex; flex-direction: column; gap: 8px; }
+.eco-feature { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.65); }
+.eco-card-2 .eco-feature { color: var(--muted); }
+.eco-feature-dot { width: 5px; height: 5px; background: var(--mint); border-radius: 50%; flex-shrink: 0; }
+.eco-cta-link { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--mint); margin-top: 22px; cursor: pointer; transition: gap 0.2s; background: none; border: none; }
+.eco-cta-link:hover { gap: 10px; }
+.eco-card-2 .eco-cta-link { color: var(--green); }
+
+/* ── FINAL CTA ── */
+.cta-section { background: var(--bg); padding: 96px 0; }
+.cta-box { background: var(--green); border-radius: var(--r-2xl); padding: 72px 64px; text-align: center; position: relative; overflow: hidden; }
+.cta-box::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(45,212,163,0.12) 0%, transparent 65%); pointer-events: none; }
+.cta-box h2 { font-family: var(--ff-display); font-size: clamp(32px,5vw,52px); font-weight: 700; color: var(--white); letter-spacing: -1.5px; margin-bottom: 16px; position: relative; z-index: 1; }
+.cta-box p { font-size: 17px; color: rgba(255,255,255,0.6); margin-bottom: 36px; position: relative; z-index: 1; }
+.cta-box-btns { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+/* ══════════════════════════════════════════
+   ═══ PRODUCTOS PAGE ═══
+══════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   ═══ PRODUCTOS PAGE ═══
+══════════════════════════════════════════ */
+.prod-hero { background: var(--green); padding: 96px 0; position: relative; overflow: hidden; }
+.prod-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(45,212,163,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(45,212,163,0.04) 1px, transparent 1px); background-size: 48px 48px; }
+.prod-hero h1 { color: var(--white); position: relative; z-index: 1; }
+.prod-hero p { color: rgba(255,255,255,0.6); position: relative; z-index: 1; margin-top: 18px; max-width: 560px; }
+.product-section { padding: 96px 0; }
+.product-section:nth-child(even) { background: var(--white); }
+.product-section:nth-child(odd) { background: var(--bg); }
+.prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.prod-grid.reverse { direction: rtl; }
+.prod-grid.reverse > * { direction: ltr; }
+.prod-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mint); margin-bottom: 14px; }
+.prod-title { font-family: var(--ff-display); font-size: clamp(28px,4vw,40px); font-weight: 700; color: var(--dark); letter-spacing: -1px; margin-bottom: 16px; }
+.prod-desc { font-size: 16px; color: var(--muted); line-height: 1.65; margin-bottom: 28px; }
+.prod-benefits { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.prod-benefit { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text); }
+.pb-check { width: 20px; height: 20px; border-radius: 50%; background: rgba(45,212,163,0.12); display: flex; align-items: center; justify-content: center; color: var(--mint); font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+/* Product visuals */
+.pv-card { background: var(--green); border-radius: var(--r-xl); padding: 32px; color: var(--white); position: relative; overflow: hidden; }
+.pv-card::after { content: ''; position: absolute; bottom: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(45,212,163,0.15) 0%, transparent 65%); pointer-events: none; }
+.pv-card-2 { background: var(--dark); }
+.pv-card-3 { background: linear-gradient(135deg, #034837, #0A1F1A); }
+.pv-mini-chart { display: flex; align-items: flex-end; gap: 4px; height: 60px; margin-bottom: 20px; }
+.pv-bar { border-radius: 4px 4px 0 0; flex: 1; }
+.pv-label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.pv-big-num { font-family: var(--ff-display); font-size: 36px; font-weight: 700; color: var(--mint); letter-spacing: -1px; }
+.pv-big-sub { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+.pv-rows { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.pv-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.06); border-radius: var(--r-sm); font-size: 13px; }
+.pv-row-lbl { color: rgba(255,255,255,0.55); }
+.pv-row-val { font-weight: 600; color: var(--mint); }
+@media (max-width: 960px) {
+  .prod-grid { grid-template-columns: 1fr; gap: 40px; }
+  .prod-grid.reverse { direction: ltr; }
+}
+
+/* ══════════════════════════════════════════
+   ═══ RETIREMENT CALCULATOR ═══
+══════════════════════════════════════════ */
+/* ══════════════════════════════════════════
+   ═══ CÓMO FUNCIONA PAGE ═══
+══════════════════════════════════════════ */
+.how-hero { background: var(--bg); padding: 80px 0 60px; }
+.how-steps { padding: 80px 0; background: var(--white); }
+.how-step-item { display: grid; grid-template-columns: 80px 1fr; gap: 32px; align-items: start; padding: 40px 0; border-bottom: 1px solid var(--border-lt); }
+.how-step-item:last-child { border-bottom: none; }
+.how-step-num { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: var(--mint); display: flex; align-items: center; justify-content: center; font-family: var(--ff-display); font-size: 24px; font-weight: 700; flex-shrink: 0; }
+.how-step-content h3 { font-family: var(--ff-display); font-size: 26px; color: var(--dark); margin-bottom: 10px; }
+.how-step-content p { font-size: 15px; color: var(--muted); line-height: 1.65; max-width: 560px; margin-bottom: 16px; }
+.how-step-detail { display: flex; flex-wrap: wrap; gap: 8px; }
+.how-step-chip { background: rgba(3,72,55,0.06); color: var(--green); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 100px; }
+.how-visual-section { padding: 80px 0; background: var(--bg); }
+.how-visual-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.how-visual-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-xl); padding: 32px; text-align: center; }
+.hvc-icon { font-size: 40px; margin-bottom: 16px; }
+.hvc-title { font-family: var(--ff-display); font-size: 20px; color: var(--dark); margin-bottom: 8px; }
+.hvc-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ══════════════════════════════════════════
+   ═══ RECURSOS PAGE ═══
+══════════════════════════════════════════ */
+.recursos-hero { background: var(--white); padding: 80px 0 60px; border-bottom: 1px solid var(--border-lt); }
+.recursos-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+.filter-pill { padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+.filter-pill.active, .filter-pill:hover { background: var(--green); color: var(--white); border-color: var(--green); }
+.recursos-grid { padding: 64px 0; }
+.recursos-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+.art-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-xl); overflow: hidden; transition: all 0.3s var(--ease); }
+.art-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.art-card-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+.art-card-img-1 { background: linear-gradient(135deg, #034837, #0a7055); }
+.art-card-img-2 { background: linear-gradient(135deg, #0A1F1A, #034837); }
+.art-card-img-3 { background: linear-gradient(135deg, #2DD4A3, #034837); }
+.art-card-img-4 { background: linear-gradient(135deg, #CCC5B1, #A0B0B5); }
+.art-card-img-5 { background: linear-gradient(135deg, #034837, #2DD4A3); }
+.art-card-img-6 { background: linear-gradient(135deg, #0A1F1A, #2DD4A3); }
+.art-card-body { padding: 24px; }
+.art-category { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mint); margin-bottom: 8px; }
+.art-title { font-family: var(--ff-display); font-size: 18px; color: var(--dark); margin-bottom: 8px; line-height: 1.25; }
+.art-excerpt { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+.art-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--slate); }
+.art-read { font-weight: 600; color: var(--green); cursor: pointer; background: none; border: none; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+.art-read:hover { color: var(--mint); }
+/* Featured article */
+.art-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+.art-featured .art-card-img { height: 100%; min-height: 220px; font-size: 72px; }
+.art-featured .art-title { font-size: 24px; }
+.art-featured .art-excerpt { font-size: 14px; }
+/* Guides section */
+.guides-section { background: var(--green); padding: 80px 0; }
+.guides-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 48px; }
+.guide-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r-lg); padding: 24px; cursor: pointer; transition: background 0.2s; }
+.guide-card:hover { background: rgba(255,255,255,0.1); }
+.guide-icon { font-size: 28px; margin-bottom: 12px; }
+.guide-title { font-family: var(--ff-display); font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 8px; }
+.guide-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+/* ══════════════════════════════════════════
+   ═══ SOBRE FinZür PAGE ═══
+══════════════════════════════════════════ */
+.sobre-hero { background: var(--dark); padding: 96px 0; position: relative; overflow: hidden; }
+.sobre-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(45,212,163,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(45,212,163,0.03) 1px, transparent 1px); background-size: 48px 48px; }
+.sobre-hero h1 { color: var(--white); position: relative; z-index: 1; }
+.sobre-hero p { color: rgba(255,255,255,0.55); position: relative; z-index: 1; margin-top: 18px; max-width: 560px; font-size: 18px; line-height: 1.65; }
+.mision-section { padding: 96px 0; background: var(--bg); }
+.mision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.mision-text h2 { font-family: var(--ff-display); font-size: clamp(28px,4vw,40px); font-weight: 700; color: var(--dark); margin-bottom: 20px; }
+.mision-text p { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+.mision-values { display: flex; flex-direction: column; gap: 16px; }
+.mision-val { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+.mv-icon { width: 48px; height: 48px; background: rgba(3,72,55,0.08); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.mv-title { font-family: var(--ff-display); font-size: 16px; color: var(--dark); margin-bottom: 4px; }
+.mv-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+/* Journey */
+.journey-section { background: var(--white); padding: 96px 0; }
+.journey-timeline { display: flex; flex-direction: column; gap: 0; margin-top: 56px; max-width: 680px; }
+.jt-item { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding-bottom: 40px; position: relative; }
+.jt-item::before { content: ''; position: absolute; left: 39px; top: 52px; bottom: 0; width: 2px; background: var(--border-lt); }
+.jt-item:last-child::before { display: none; }
+.jt-year { width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: var(--mint); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; flex-shrink: 0; }
+.jt-content h4 { font-family: var(--ff-display); font-size: 18px; color: var(--dark); margin-bottom: 6px; margin-top: 14px; }
+.jt-content p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+/* Team */
+.team-section { background: var(--bg); padding: 96px 0; }
+.team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 56px; }
+.team-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-xl); padding: 32px; text-align: center; }
+.team-avatar { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-family: var(--ff-display); font-size: 26px; font-weight: 700; }
+.ta-1 { background: rgba(3,72,55,0.1); color: var(--green); }
+.ta-2 { background: rgba(45,212,163,0.12); color: var(--mint-dark); }
+.ta-3 { background: rgba(10,26,21,0.07); color: var(--dark); }
+.team-name { font-family: var(--ff-display); font-size: 18px; color: var(--dark); margin-bottom: 4px; }
+.team-role { font-size: 13px; color: var(--mint); font-weight: 600; margin-bottom: 10px; }
+.team-bio { font-size: 13px; color: var(--muted); line-height: 1.55; }
+/* Numbers */
+.numbers-section { background: var(--green); padding: 80px 0; }
+.numbers-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+.num-item { text-align: center; padding: 40px 24px; border-right: 1px solid rgba(255,255,255,0.08); }
+.num-item:last-child { border-right: none; }
+.num-big { font-family: var(--ff-display); font-size: 52px; font-weight: 700; color: var(--mint); letter-spacing: -2px; }
+.num-lbl { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+
+/* ══════════════════════════════════════════
+   ═══ CONTACTO PAGE ═══
+══════════════════════════════════════════ */
+.contact-hero { background: var(--bg); padding: 80px 0 60px; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; padding: 80px 0; align-items: start; }
+.contact-info h3 { font-family: var(--ff-display); font-size: 26px; color: var(--dark); margin-bottom: 16px; }
+.contact-info p { font-size: 15px; color: var(--muted); line-height: 1.65; margin-bottom: 32px; }
+.contact-channels { display: flex; flex-direction: column; gap: 14px; }
+.contact-channel { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-lg); transition: all 0.2s; cursor: pointer; }
+.contact-channel:hover { border-color: var(--mint); box-shadow: var(--shadow-sm); }
+.cc-icon { width: 40px; height: 40px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.cc-green { background: rgba(3,72,55,0.08); }
+.cc-mint { background: rgba(45,212,163,0.1); }
+.cc-label { font-size: 12px; color: var(--muted); }
+.cc-value { font-size: 14px; font-weight: 600; color: var(--text); }
+.contact-form-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-xl); padding: 48px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+.contact-form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--green), var(--mint)); }
+.contact-form-card h3 { font-family: var(--ff-display); font-size: 24px; color: var(--dark); margin-bottom: 6px; }
+.contact-form-card p { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 7px; }
+.form-input {
+  width: 100%; background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--r-md); padding: 13px 16px;
+  font-size: 14px; color: var(--text); outline: none; transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--green); background: var(--white); }
+.form-input::placeholder { color: var(--slate); }
+.form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7E79' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+.form-textarea { min-height: 100px; resize: vertical; }
+.form-submit-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.form-privacy { font-size: 11px; color: var(--slate); }
+.form-success { display: none; text-align: center; padding: 32px 0; }
+.form-success-icon { width: 64px; height: 64px; background: rgba(45,212,163,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; }
+.form-success h4 { font-family: var(--ff-display); font-size: 22px; color: var(--green); margin-bottom: 8px; }
+.form-success p { font-size: 14px; color: var(--muted); }
+
+/* ══════════════════════════════════════════
+   STICKY CTA
+══════════════════════════════════════════ */
+.sticky-cta {
+  position: fixed; bottom: 24px; left: 50%; z-index: 100;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--green); border-radius: 100px;
+  padding: 14px 24px; display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 8px 36px rgba(3,72,55,0.35);
+  transition: transform 0.4s var(--ease);
+  white-space: nowrap;
+}
+.sticky-cta.show { transform: translateX(-50%) translateY(0); }
+.sticky-cta-text { font-size: 13px; color: rgba(255,255,255,0.65); }
+.sticky-cta-text strong { color: var(--white); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .hero-grid, .grid-2, .prod-grid, .calc-grid,
+  .mision-grid, .contact-grid, .form-wrapper { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .prod-grid.reverse { direction: ltr; }
+  .steps-timeline { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .steps-timeline::before { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .numbers-grid .num-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+@media (max-width: 720px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  .grid-3, .req-grid, .testi-grid, .eco-grid, .team-grid, .how-visual-grid { grid-template-columns: 1fr; }
+  .recursos-cards { grid-template-columns: 1fr; }
+  .art-featured { grid-template-columns: 1fr; }
+  .guides-grid { grid-template-columns: 1fr 1fr; }
+  .comp-table { overflow-x: auto; }
+  .section { padding: 64px 0; }
+  .hero { padding: 72px 0 56px; }
+  .cta-box { padding: 48px 28px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .steps-timeline { grid-template-columns: 1fr; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .contact-form-card { padding: 28px 20px; }
+}
+
+/* ══════════════════════════════════════════
+   ═══ RETIREMENT CALCULATOR ═══
+══════════════════════════════════════════ */
+.retiro-section {
+  background: linear-gradient(160deg, #0A1F1A 0%, #034837 60%, #055a44 100%);
+  padding: 96px 0; position: relative; overflow: hidden;
+}
+.retiro-section::after {
+  content: ''; position: absolute; bottom: -180px; left: -180px;
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(45,212,163,0.09) 0%, transparent 65%);
+  pointer-events: none;
+}
+.retiro-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 28px; position: relative; z-index: 1; margin-top: 52px;
+  align-items: start;
+}
+.retiro-panel {
+  background: rgba(255,255,255,0.07); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px; padding: 28px;
+}
+.retiro-panel-title {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.15em; color: rgba(255,255,255,0.45); margin-bottom: 20px;
+}
+.retiro-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+.retiro-field-label {
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: rgba(255,255,255,0.35);
+}
+.retiro-prefix-wrap { position: relative; }
+.retiro-prefix {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 14px; color: rgba(255,255,255,.35); pointer-events: none;
+}
+.retiro-input {
+  width: 100%; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px; padding: 12px 14px;
+  font-size: 15px; font-weight: 500; color: var(--white);
+  font-family: var(--ff-body); outline: none; transition: border-color .2s;
+}
+.retiro-input.has-prefix { padding-left: 28px; }
+.retiro-input::placeholder { color: rgba(255,255,255,0.22); font-weight: 400; }
+.retiro-input:focus { border-color: var(--mint); background: rgba(255,255,255,0.12); }
+.retiro-notice { font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; margin-bottom: 16px; line-height: 1.4; }
+.retiro-btn {
+  width: 100%; padding: 15px 20px;
+  background: var(--mint); color: var(--dark);
+  border: none; border-radius: 100px;
+  font-size: 15px; font-weight: 500; font-family: var(--ff-body);
+  cursor: pointer; transition: all .25s;
+}
+.retiro-btn:hover { background: var(--mint-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,212,163,.38); }
+.retiro-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 300px; text-align: center; gap: 14px;
+}
+.retiro-placeholder-icon {
+  width: 72px; height: 72px; background: rgba(45,212,163,.1);
+  border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 32px;
+}
+.retiro-placeholder p { font-size: 14px; color: rgba(255,255,255,.3); max-width: 200px; line-height: 1.5; }
+.retiro-results { display: none; flex-direction: column; }
+.retiro-results.show { display: flex; }
+.retiro-savings-banner {
+  background: rgba(45,212,163,0.1); border: 1px solid rgba(45,212,163,0.22);
+  border-radius: 16px; padding: 22px 18px; text-align: center; margin-bottom: 18px;
+}
+.retiro-sb-line { display: flex; align-items: baseline; justify-content: center; gap: 8px; line-height: 1; }
+.retiro-sb-amount { font-family: var(--ff-display); font-size: 52px; font-weight: 700; color: var(--mint); letter-spacing: -2.5px; }
+.retiro-sb-desc { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 8px; line-height: 1.45; }
+.retiro-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 13px; }
+.retiro-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 13px; padding: 14px; }
+.retiro-stat-num { font-family: var(--ff-display); font-size: 22px; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+.retiro-stat-num.ac { color: var(--mint); }
+.retiro-stat-lbl { font-size: 10px; color: rgba(255,255,255,0.38); margin-top: 3px; }
+.retiro-total-box {
+  background: rgba(45,212,163,0.08); border: 1px solid rgba(45,212,163,0.18);
+  border-radius: 13px; padding: 15px 17px;
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.retiro-total-icon { font-size: 26px; flex-shrink: 0; }
+.retiro-total-amount { font-family: var(--ff-display); font-size: 28px; font-weight: 700; color: var(--mint); letter-spacing: -1px; }
+.retiro-total-desc { font-size: 10px; color: rgba(255,255,255,.42); margin-top: 3px; line-height: 1.45; }
+.retiro-bar-section { margin-bottom: 13px; }
+.retiro-bar-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
+.retiro-bar-track { height: 12px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; margin-bottom: 8px; }
+.retiro-bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--green), var(--mint)); transition: width 2s cubic-bezier(0.22,1,0.36,1); width: 0%; }
+.retiro-bar-legend { display: flex; gap: 16px; flex-wrap: wrap; }
+.retiro-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: rgba(255,255,255,.45); }
+.retiro-legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.retiro-msg {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 13px; padding: 13px 16px;
+  font-size: 12px; color: rgba(255,255,255,.55); font-style: italic; line-height: 1.5; margin-bottom: 12px;
+}
+.retiro-cta-btn {
+  width: 100%; padding: 15px 20px; background: var(--mint); color: var(--dark);
+  border: none; border-radius: 100px; font-size: 14px; font-weight: 700;
+  font-family: var(--ff-body); cursor: pointer; transition: all .25s;
+}
+.retiro-cta-btn:hover { background: var(--mint-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,212,163,.38); }
+@media (max-width: 900px) { .retiro-grid { grid-template-columns: 1fr; } }
+
+
+
+/* ── BRAND COMPOSITE DIVIDER ── */
+.composite-line {
+  height: 1.5px; width: 48px; display: block;
+  background: linear-gradient(90deg, var(--green) 65%, var(--mint) 66%, var(--mint) 75%, transparent 76%);
+  margin: 14px 0;
+}
+.composite-line-light {
+  height: 1px; width: 100%; display: block;
+  background: linear-gradient(90deg, rgba(3,72,55,.15) 0%, rgba(45,212,163,.15) 50%, transparent 100%);
+}
+/* section number labels (like brand manual 01, 02...) */
+.section-num {
+  font-size: 10px; font-weight: 500; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--slate);
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--ff-body); font-style: normal;
+  margin-bottom: 8px;
+}
+.section-num::after {
+  content: ''; flex: 0 0 24px; height: 0.5px; background: var(--beige);
+}
+
+/* ══════════════════════════════════════════
+   ═══ CÓMO FUNCIONA PAGE ═══
+══════════════════════════════════════════ */
+.how-hero { background: var(--green); padding: 96px 0; position: relative; overflow: hidden; }
+.how-hero h1 { color: var(--white); position: relative; z-index: 1; }
+.how-hero p { color: rgba(255,255,255,0.6); position: relative; z-index: 1; margin-top: 18px; max-width: 560px; }
+.steps-timeline { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; margin-top: 56px; position: relative; }
+.steps-timeline::before { content: ''; position: absolute; top: 32px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--mint) 0%, rgba(45,212,163,.2) 100%); z-index: 0; }
+.step-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-xl); padding: 28px; position: relative; z-index: 1; transition: all .3s; }
+.step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--green); color: var(--white); font-family: var(--ff-display); font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; border: 3px solid var(--bg); box-shadow: var(--shadow-sm); }
+.step-title { font-family: var(--ff-display); font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.how-visual-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+.hv-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-lg); padding: 24px; }
+.hv-card h4 { font-family: var(--ff-display); font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.hv-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ══════════════════════════════════════════
+   ═══ RECURSOS PAGE ═══
+══════════════════════════════════════════ */
+.recursos-hero { background: var(--bg); padding: 72px 0 48px; border-bottom: 1px solid var(--border-lt); }
+.recursos-hero h1 { color: var(--dark); }
+.recursos-hero p { color: var(--muted); margin-top: 14px; max-width: 560px; }
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 32px 0; }
+.filter-pill { padding: 8px 18px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1.5px solid var(--border); background: var(--white); color: var(--muted); cursor: pointer; transition: all .2s; }
+.filter-pill:hover { border-color: var(--green); color: var(--green); }
+.filter-pill.active { background: var(--green); color: var(--white); border-color: var(--green); }
+.recursos-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 8px; }
+.art-featured { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.art-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-xl); overflow: hidden; transition: all .3s; cursor: pointer; }
+.art-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.art-card-inner { padding: 24px; }
+.art-card-inner h3 { font-family: var(--ff-display); font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+.art-card-inner p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
+.guides-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 40px; }
+.guide-card { background: var(--green); border-radius: var(--r-lg); padding: 24px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all .25s; }
+.guide-card:hover { background: var(--green-mid); transform: translateY(-2px); }
+.guide-card h4 { font-family: var(--ff-display); font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.guide-card p { font-size: 12px; color: rgba(255,255,255,0.55); }
+
+/* ══════════════════════════════════════════
+   ═══ SOBRE FINZÜR PAGE ═══
+══════════════════════════════════════════ */
+.numbers-section { background: var(--green); padding: 80px 0; }
+.numbers-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; margin-top: 48px; }
+.number-item { text-align: center; }
+.number-value { font-family: var(--ff-display); font-size: clamp(48px,7vw,80px); font-weight: 700; color: var(--mint); letter-spacing: -3px; line-height: 0.9; }
+.number-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 10px; letter-spacing: 0.06em; }
+.mision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 80px 0; }
+.mision-text h2 { font-family: var(--ff-display); font-size: clamp(28px,4vw,44px); font-weight: 700; color: var(--dark); letter-spacing: -1px; margin-bottom: 20px; }
+.mision-text p { font-size: 16px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+.values-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+.value-card { background: var(--bg); border-radius: var(--r-lg); padding: 22px; border: 1px solid var(--border-lt); }
+.value-card h4 { font-family: var(--ff-display); font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.value-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.timeline-section { padding: 80px 0; background: var(--white); }
+.tl-item { display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid var(--border-lt); }
+.tl-item:last-child { border-bottom: 1px solid var(--border-lt); }
+.tl-year { font-family: var(--ff-display); font-size: 22px; font-weight: 700; color: var(--mint); min-width: 80px; padding-top: 2px; letter-spacing: -0.5px; }
+.tl-content h4 { font-family: var(--ff-display); font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+.tl-content p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ══════════════════════════════════════════
+   ═══ CONTACTO PAGE ═══
+══════════════════════════════════════════ */
+.contact-hero { background: var(--bg); padding: 72px 0 48px; border-bottom: 1px solid var(--border-lt); }
+.contact-hero h1 { color: var(--dark); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; padding: 64px 0; }
+.contact-info h3 { font-family: var(--ff-display); font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+.contact-info p { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 28px; }
+.contact-channels { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+.contact-channel { display: flex; align-items: center; gap: 14px; }
+.cc-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.cc-green { background: rgba(3,72,55,0.08); }
+.cc-mint  { background: rgba(45,212,163,0.1); }
+.cc-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.cc-value { font-size: 15px; font-weight: 600; color: var(--dark); margin-top: 2px; }
+.contact-form-card { background: var(--white); border: 1px solid var(--border-lt); border-radius: var(--r-xl); padding: 40px; }
+.contact-form-card h3 { font-family: var(--ff-display); font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.contact-form-card p { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 8px; letter-spacing: .04em; }
+.form-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--r-md); font-size: 14px; color: var(--text); background: var(--white); font-family: var(--ff-body); outline: none; transition: border-color .2s; }
+.form-input:focus { border-color: var(--green); background: var(--bg); }
+.form-select { appearance: none; cursor: pointer; }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+.form-privacy { font-size: 11px; color: var(--muted); }
+.form-success { display: none; text-align: center; padding: 40px 20px; }
+.form-success-icon { font-size: 48px; margin-bottom: 16px; }
+.form-success h4 { font-family: var(--ff-display); font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.form-success p { font-size: 15px; color: var(--muted); }
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .mision-grid { grid-template-columns: 1fr; gap: 40px; }
+  .numbers-grid { grid-template-columns: repeat(2,1fr); }
+  .steps-timeline { grid-template-columns: 1fr 1fr; }
+  .how-visual-grid { grid-template-columns: 1fr 1fr; }
+  .art-featured { grid-template-columns: 1fr; }
+}
+
+
+/* ══════════════════════════════════════════
+   ═══ CALCULADORA PPR ═══
+══════════════════════════════════════════ */
+.ppr-section {
+  background: #090910; padding: 96px 0; position: relative; overflow: hidden;
+}
+.ppr-section::before {
+  content: ''; position: absolute; top: -30%; left: 50%; transform: translateX(-50%);
+  width: 80%; height: 60%; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(16,185,129,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ppr-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+.ppr-hero { text-align: center; margin-bottom: 48px; }
+.ppr-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em;
+  color: #10b981; border: 1px solid rgba(16,185,129,.2); border-radius: 99px;
+  padding: 6px 16px; margin-bottom: 24px; background: rgba(16,185,129,.05);
+}
+.ppr-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+.ppr-h1 {
+  font-family: var(--ff-display); font-size: clamp(1.8rem,4vw,3rem);
+  font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 14px;
+}
+.ppr-h1 .ppr-accent {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.ppr-subtitle { font-size: 15px; color: #8e8ea8; line-height: 1.6; margin-bottom: 6px; }
+.ppr-tag { font-size: 11px; color: #5c5c74; letter-spacing: .06em; }
+/* Form card */
+.ppr-card {
+  background: #12121c; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.05);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4); overflow: hidden; margin-bottom: 32px;
+}
+.ppr-card-header { padding: 28px 28px 0; margin-bottom: 24px; }
+.ppr-card-title { font-family: var(--ff-display); font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.ppr-card-desc { font-size: 12px; color: #8e8ea8; line-height: 1.5; }
+.ppr-field { margin-bottom: 20px; padding: 0 28px; }
+.ppr-label { display: block; font-size: 12px; font-weight: 600; color: #c8c8de; margin-bottom: 4px; }
+.ppr-hint { display: block; font-size: 11px; color: #5c5c74; margin-bottom: 8px; line-height: 1.4; }
+.ppr-select-wrap {
+  position: relative; background: #181824;
+  border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden;
+  transition: border-color .2s;
+}
+.ppr-select-wrap:focus-within { border-color: rgba(16,185,129,.4); }
+.ppr-select {
+  width: 100%; padding: 12px 40px 12px 14px;
+  font-size: 14px; background: transparent; color: #e8e8f0;
+  border: none; outline: none; appearance: none; cursor: pointer;
+  font-family: var(--ff-body);
+}
+.ppr-select option { background: #12121c; color: #e8e8f0; }
+.ppr-select-arrow { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.ppr-money-wrap {
+  display: flex; align-items: center; background: #181824;
+  border: 1px solid rgba(255,255,255,.07); border-radius: 10px;
+  overflow: hidden; transition: border-color .2s, box-shadow .2s;
+}
+.ppr-money-wrap:focus-within { border-color: rgba(16,185,129,.4); box-shadow: 0 0 0 2px rgba(16,185,129,.12); }
+.ppr-prefix { padding: 0 0 0 14px; font-size: 14px; color: #8e8ea8; font-weight: 600; user-select: none; }
+.ppr-input {
+  flex: 1; padding: 12px 8px; font-size: 14px;
+  background: transparent; color: #e8e8f0; border: none; outline: none;
+  font-family: var(--ff-body);
+}
+.ppr-input::placeholder { color: #5c5c74; }
+.ppr-suffix { padding: 0 14px 0 0; font-size: 10px; color: #5c5c74; font-weight: 700; letter-spacing: .04em; user-select: none; }
+.ppr-error { display: block; font-size: 11px; color: #ef4444; margin-top: 4px; }
+.ppr-alert {
+  display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px;
+  font-size: 12px; line-height: 1.5; margin-bottom: 18px; align-items: flex-start;
+}
+.ppr-alert-warning { background: #1f1a0a; border: 1px solid rgba(184,134,11,.2); color: #eec878; }
+.ppr-alert-info    { background: #0a1420; border: 1px solid rgba(59,130,246,.2); color: #93c5fd; }
+.ppr-btn-row { display: flex; gap: 10px; padding: 8px 28px 28px; flex-wrap: wrap; }
+.ppr-btn-primary {
+  flex: 1; min-width: 180px; padding: 14px 24px;
+  font-size: 14px; font-weight: 700; font-family: var(--ff-body); color: #fff;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 4px 24px rgba(16,185,129,.25); transition: all .15s; letter-spacing: .01em;
+}
+.ppr-btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.ppr-btn-ghost {
+  padding: 14px 20px; font-size: 13px; font-weight: 600; font-family: var(--ff-body);
+  color: #8e8ea8; background: transparent; border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px; cursor: pointer; transition: border-color .15s;
+}
+.ppr-btn-ghost:hover { border-color: rgba(255,255,255,.2); }
+/* Results */
+.ppr-results { display: none; }
+.ppr-results.show { display: block; }
+.ppr-results-title { font-family: var(--ff-display); font-size: 26px; font-weight: 700; color: #fff; text-align: center; margin-bottom: 20px; }
+.ppr-narrative {
+  background: #12121c; border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.04); padding: 28px; margin-bottom: 24px; line-height: 1.75;
+}
+.ppr-np { font-size: 14px; color: #b8b8d0; margin: 0 0 10px; }
+.ppr-np strong { color: #fff; }
+.ppr-highlight {
+  font-size: 16px; color: #34d399; font-weight: 700; margin: 14px 0;
+  padding: 14px 18px; background: rgba(16,185,129,.08); border-radius: 10px;
+  border-left: 3px solid #10b981;
+}
+.ppr-note { font-size: 12px; color: #c8a84e; font-style: italic; padding: 10px 14px; background: #1a150a; border-radius: 8px; line-height: 1.5; margin-top: 8px; }
+.ppr-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ppr-result-card {
+  background: #181824; border-radius: 14px; padding: 18px 16px;
+  border: 1px solid rgba(255,255,255,.04); display: flex; flex-direction: column;
+}
+.ppr-rc-label { font-size: 10px; color: #8e8ea8; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; margin-bottom: 4px; }
+.ppr-rc-value { font-size: 20px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.ppr-rc-value.accent { color: #34d399; }
+.ppr-rc-sub { font-size: 10px; color: #5c5c74; }
+.ppr-compare-card {
+  background: #12121c; border-radius: 14px; border: 1px solid rgba(255,255,255,.04);
+  padding: 24px 20px 12px; margin-bottom: 20px;
+}
+.ppr-compare-title { font-family: var(--ff-display); font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 18px; }
+.ppr-compare-row { margin-bottom: 16px; }
+.ppr-compare-label { display: flex; justify-content: space-between; font-size: 13px; color: #c0c0d0; margin-bottom: 7px; font-variant-numeric: tabular-nums; }
+.ppr-compare-label .ppr-tag-pill { font-size: 10px; background: rgba(16,185,129,.15); color: #10b981; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+.ppr-bar-track { height: 8px; border-radius: 4px; background: #22222e; overflow: hidden; }
+.ppr-bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(0.22,1,0.36,1); }
+.ppr-disclaimer { font-size: 11px; color: #3e3e54; line-height: 1.55; text-align: center; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.04); }
+/* CTA inside PPR */
+.ppr-cta-box {
+  background: linear-gradient(135deg, rgba(16,185,129,.08) 0%, rgba(16,185,129,.03) 100%);
+  border: 1px solid rgba(16,185,129,.15); border-radius: 20px;
+  padding: 40px 32px; text-align: center; margin-top: 40px;
+}
+.ppr-cta-h2 { font-family: var(--ff-display); font-size: clamp(22px,3vw,32px); font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.2; }
+.ppr-cta-p { font-size: 14px; color: #8e8ea8; line-height: 1.6; margin-bottom: 10px; }
+.ppr-cta-btn {
+  display: inline-block; margin-top: 20px; padding: 15px 36px;
+  font-size: 14px; font-weight: 700; font-family: var(--ff-body); color: #fff;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 6px 30px rgba(16,185,129,.25); transition: all .15s;
+}
+.ppr-cta-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.ppr-legal { font-size: 10px; color: #3e3e54; line-height: 1.55; text-align: center; margin-top: 20px; }
+@media (max-width: 640px) {
+  .ppr-card-grid { grid-template-columns: 1fr 1fr; }
+  .ppr-card-header, .ppr-field, .ppr-btn-row { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo" onclick="navigate('home')">
+      <div class="nav-logo-mark"><svg width="22" height="26" viewBox="0 0 82 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="28" y1="4" x2="28" y2="62" stroke="#F8F7F3" stroke-width="11" stroke-linecap="round"/>
+  <path d="M28,62 Q28,88 54,88" fill="none" stroke="#F8F7F3" stroke-width="11" stroke-linecap="round"/>
+  <line x1="54" y1="88" x2="54" y2="24" stroke="#2DD4A3" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="54" cy="13" r="12" fill="#2DD4A3"/>
+  <circle cx="54" cy="13" r="5" fill="#F8F7F3"/>
+</svg></div>
+      <span class="nav-logo-name">Fin<span>Z</span>ür</span>
+    </div>
+    <ul class="nav-links">
+      <li><button onclick="navigate('home')" data-page="home">Inicio</button></li>
+      <li><button onclick="navigate('productos')" data-page="productos">Productos</button></li>
+      <li><button onclick="navigate('como-funciona')" data-page="como-funciona">Cómo funciona</button></li>
+      <li><button onclick="navigate('recursos')" data-page="recursos">Recursos</button></li>
+      <li><button onclick="navigate('sobre')" data-page="sobre">Sobre FinZür</button></li>
+      <li><button onclick="navigate('contacto')" data-page="contacto">Contacto</button></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn btn-outline btn-sm" onclick="navigate('como-funciona')">Cómo funciona</button>
+      <button class="btn btn-mint btn-sm" onclick="navigate('contacto')">Calcula tu plan →</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="nav-mobile" id="mobileNav">
+  <button onclick="navigate('home');toggleMobile()">Inicio</button>
+  <button onclick="navigate('productos');toggleMobile()">Productos</button>
+  <button onclick="navigate('como-funciona');toggleMobile()">Cómo funciona</button>
+  <button onclick="navigate('recursos');toggleMobile()">Recursos</button>
+  <button onclick="navigate('sobre');toggleMobile()">Sobre FinZür</button>
+  <button onclick="navigate('contacto');toggleMobile()">Contacto</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════ -->
+<div class="page active page-enter" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero" style="position:relative;">
+    <div class="hero-blob"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="chip chip-mint">
+              <span style="width:6px;height:6px;background:var(--mint);border-radius:50%;animation:blink 1.8s infinite"></span>
+              FinZür Reset · Disponible ahora
+            </span>
+          </div>
+          <h1 class="display-xl">
+            De la <em class="accent">deuda</em><br/>al patrimonio.
+          </h1>
+          <span class="composite-line"></span>
+          <p class="body-lg hero-sub">
+            Consolida tus tarjetas, construye tu fondo de emergencia y empieza a invertir. Todo en un solo plan financiero diseñado para ti.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" onclick="scrollToCalc()">Calcula tu plan gratis</button>
+            <button class="btn btn-outline btn-lg" onclick="navigate('como-funciona')">Cómo funciona →</button>
+          </div>
+          <div class="hero-trust-row">
+            <div class="hero-trust-item"><div class="dot"></div>Sin consulta a buró</div>
+            <div class="hero-trust-item"><div class="dot"></div>Proceso 100% digital</div>
+            <div class="hero-trust-item"><div class="dot"></div>Asesor dedicado</div>
+            <div class="hero-trust-item"><div class="dot"></div>Resultados en 24h</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="fbadge fbadge-1">
+            <span class="fbadge-icon" style="color:var(--mint)">↓</span> Deuda -38% en 12 meses
+          </div>
+          <div class="fbadge fbadge-2">
+            <span class="fbadge-icon">🌱</span> Fondo +$14,200 acumulado
+          </div>
+          <div class="hero-card-main">
+            <div class="hero-card-header">
+              <span class="hero-card-title">Tu Plan FinZür Reset</span>
+              <span class="status-dot">Activo</span>
+            </div>
+            <div class="hero-card-amount">$2,840</div>
+            <div class="hero-card-label">Pago mensual único • 36 meses</div>
+            <div class="progress-bars">
+              <div class="pb-row">
+                <div class="pb-meta"><span class="pb-name">Deuda restante</span><span class="pb-val">62%</span></div>
+                <div class="pb-track"><div class="pb-fill pb-debt" style="width:62%"></div></div>
+              </div>
+              <div class="pb-row">
+                <div class="pb-meta"><span class="pb-name">Fondo de emergencia</span><span class="pb-val">38%</span></div>
+                <div class="pb-track"><div class="pb-fill pb-save" style="width:38%"></div></div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <div class="hcf-stat"><div class="hcf-num">Mes 14</div><div class="hcf-lbl">de 36</div></div>
+              <div class="hcf-stat"><div class="hcf-num">$48,000</div><div class="hcf-lbl">Consolidado</div></div>
+              <div class="hcf-stat"><div class="hcf-num" style="color:var(--mint)">$5,200</div><div class="hcf-lbl">Fondo guardado</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="how-section section">
+    <div class="container">
+      <div class="label-tag">El proceso</div>
+      <h2 class="display-md" style="max-width:520px">Un plan financiero en cuatro pasos simples</h2>
+      <div class="steps-timeline">
+        <div class="step-item reveal">
+          <div class="step-circle">1</div>
+          <h4>Calculas tu plan</h4>
+          <p>Ingresa tus deudas y en 30 segundos ves cuánto puedes ahorrar con FinZür Reset.</p>
+        </div>
+        <div class="step-item reveal reveal-d1">
+          <div class="step-circle">2</div>
+          <h4>Precalificación</h4>
+          <p>Con tres datos básicos verificamos si calificas para nuestro programa, sin afectar tu historial.</p>
+        </div>
+        <div class="step-item reveal reveal-d2">
+          <div class="step-circle">3</div>
+          <h4>Plan personalizado</h4>
+          <p>Un asesor FinZür diseña tu propuesta: consolida, ahorra e invierte en un solo movimiento.</p>
+        </div>
+        <div class="step-item reveal reveal-d3">
+          <div class="step-circle">4</div>
+          <h4>Inicio del plan</h4>
+          <p>Firmas digitalmente y empieza tu transformación financiera con seguimiento mensual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="calc-section" id="calculadora" style="position:relative;">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dp-calc" x="0" y="0" width="52" height="56" patternUnits="userSpaceOnUse"><polygon points="26,3 38,15 12,41 0,29" fill="none" stroke="#F8F7F3" stroke-width="0.6" opacity=".18"/><polygon points="40,17 52,29 26,55 14,43" fill="none" stroke="#2DD4A3" stroke-width="0.6" opacity=".2"/></pattern></defs><rect width="100%" height="100%" fill="url(#dp-calc)"/></svg>
+    <div class="container">
+      <div class="label-tag dark">Calculadora FinZür Reset</div>
+      <h2 class="display-md" style="color:var(--white); max-width:640px">Calcula cuánto ahorras refinanciando hoy</h2>
+      <p style="color:rgba(255,255,255,.5); margin-top:12px; font-size:16px">Selecciona tu tarjeta, ingresa tu deuda y ve tu plan al instante.</p>
+
+      <div class="calc-grid">
+
+        <!-- ─── INPUT PANEL ─── -->
+        <div class="cpanel">
+          <div class="cpanel-title">Tu situación actual</div>
+
+          <!-- Card selector -->
+          <div class="c-section-lbl">Tarjeta de crédito principal</div>
+          <div class="c-card-select-wrap">
+            <select class="c-select" id="calcCard">
+              <option value="61">BBVA Azul (61%)</option>
+              <option value="58">BBVA Oro (58%)</option>
+              <option value="52">BBVA Platinum (52%)</option>
+              <option value="67">Citibanamex Simplicity (67%)</option>
+              <option value="55">Citibanamex Oro (55%)</option>
+              <option value="50">Citibanamex Platinum (50%)</option>
+              <option value="68">Santander Free (68%)</option>
+              <option value="64">Santander LikeU (64%)</option>
+              <option value="60">Santander Aeroméxico (60%)</option>
+              <option value="65">HSBC 2Now (65%)</option>
+              <option value="62">HSBC Zero (62%)</option>
+              <option value="55">American Express Gold (55%)</option>
+              <option value="48">American Express Platinum (48%)</option>
+              <option value="72">Nu (72%)</option>
+              <option value="78">RappiCard (78%)</option>
+              <option value="65">Otra tarjeta (65%)</option>
+            </select>
+          </div>
+
+          <!-- Debt amount -->
+          <div class="c-section-lbl">Monto total de deuda</div>
+          <div class="c-amount-wrap">
+            <span class="c-amount-prefix">$</span>
+            <input type="number" class="c-input" id="calcDebt" placeholder="Ej. 85,000" min="1" max="999999"/>
+          </div>
+
+          <!-- Credit profile -->
+          <div class="c-section-lbl">Perfil crediticio</div>
+          <div class="c-pills-row" id="scorePills">
+            <button class="c-pill" data-rate="23" onclick="pickScore(this)">Excelente (23%)</button>
+            <button class="c-pill active" data-rate="27" onclick="pickScore(this)">Bueno (27%)</button>
+            <button class="c-pill" data-rate="30" onclick="pickScore(this)">Complicado (30%)</button>
+          </div>
+
+          <!-- Term -->
+          <div class="c-section-lbl">Plazo para liquidar la deuda</div>
+          <div class="c-pills-row" id="planPills">
+            <button class="c-pill" data-months="12" onclick="pickPlan(this)">12 meses</button>
+            <button class="c-pill" data-months="15" onclick="pickPlan(this)">15 meses</button>
+            <button class="c-pill active" data-months="18" onclick="pickPlan(this)">18 meses</button>
+            <button class="c-pill" data-months="24" onclick="pickPlan(this)">24 meses</button>
+          </div>
+
+          <p class="c-notice">Consolidamos deudas hasta $500,000 MXN · Sin consulta a buró en el primer paso</p>
+          <button class="c-btn" onclick="runCalc()">Calcular ahorro →</button>
+        </div>
+
+        <!-- ─── RESULTS PANEL ─── -->
+        <div class="cpanel" id="calcResults">
+          <div class="c-placeholder" id="calcPlaceholder">
+            <div class="c-placeholder-icon">💳</div>
+            <p>Selecciona tu tarjeta, ingresa tu deuda y presiona calcular.</p>
+          </div>
+
+          <div class="c-results" id="calcOutput">
+            <div class="cpanel-title">Tu resultado personalizado</div>
+
+            <!-- Savings banner -->
+            <div class="c-savings-banner">
+              <div class="c-sb-line">
+                <span class="c-sb-amount" id="r-savings">$0</span>
+                <span class="c-sb-pct" id="r-pct">(0%)</span>
+              </div>
+              <p class="c-sb-desc" id="r-sdesc">de ahorro en intereses refinanciando con FinZür</p>
+            </div>
+
+            <!-- Comparison bars -->
+            <div class="c-chart">
+              <div class="c-chart-inner">
+                <div class="c-chart-col">
+                  <div class="c-chart-bar-wrap">
+                    <div class="c-chart-bar c-chart-bar-bank" id="chart-bar-bank" style="height:0px">
+                      <span class="c-chart-rate-badge" id="chart-rate-bank">Tasa 61%</span>
+                    </div>
+                  </div>
+                  <div class="c-chart-name" id="chart-name-bank">Tu tarjeta</div>
+                  <div class="c-chart-amount c-chart-amount-bank" id="chart-int-bank">$0</div>
+                  <div class="c-chart-int-lbl">intereses totales</div>
+                </div>
+                <div class="c-vs">VS</div>
+                <div class="c-chart-col">
+                  <div class="c-chart-bar-wrap">
+                    <div class="c-chart-bar c-chart-bar-fz" id="chart-bar-fz" style="height:0px">
+                      <span class="c-chart-rate-badge" id="chart-rate-fz">Tasa 27%</span>
+                    </div>
+                  </div>
+                  <div class="c-chart-name">FinZür Reset</div>
+                  <div class="c-chart-amount c-chart-amount-fz" id="chart-int-fz">$0</div>
+                  <div class="c-chart-int-lbl">intereses totales</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="c-stats">
+              <div class="c-stat"><div class="c-stat-num" id="r-total">$0</div><div class="c-stat-lbl">Deuda consolidada</div></div>
+              <div class="c-stat"><div class="c-stat-num accent" id="r-monthly">$0</div><div class="c-stat-lbl">Pago mensual único</div></div>
+              <div class="c-stat"><div class="c-stat-num" id="r-duration">— meses</div><div class="c-stat-lbl">Duración del plan</div></div>
+              <div class="c-stat"><div class="c-stat-num accent" id="r-rate">27%</div><div class="c-stat-lbl">Tasa FinZür anual</div></div>
+            </div>
+
+            <!-- Emergency fund -->
+            <div class="c-fund-box">
+              <div class="c-fund-icon">🌱</div>
+              <div>
+                <div class="c-fund-amount" id="r-fund">$0</div>
+                <div class="c-fund-desc">Fondo de emergencia al terminar tu plan · 20% de tu pago mensual al 9% anual</div>
+              </div>
+            </div>
+
+            <!-- Financial shock -->
+            <div class="c-shock" id="r-shock">
+              <div class="c-shock-title">⚠️ Si solo pagas el mínimo...</div>
+              <div class="c-shock-text">
+                Pagarías aproximadamente <span class="c-shock-highlight" id="r-min-years">— años</span> para liquidar
+                esta deuda y terminarías pagando <span class="c-shock-highlight" id="r-min-total">$0</span> en total —
+                <span class="c-shock-highlight" id="r-min-extra">$0</span> más que el saldo original.
+              </div>
+            </div>
+
+            <div class="c-msg">💡 No solo sales de deuda. Empiezas a construir estabilidad financiera desde el primer mes.</div>
+            <button class="c-results-cta" onclick="navigate('contacto')">Ver si califico para FinZür Reset →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── FINANCIAL TIMELINE ─── -->
+      <div class="c-timeline-section" id="calcTimeline">
+        <div class="c-timeline-label">Tu narrativa financiera personalizada</div>
+        <div class="c-timeline" id="timelineItems">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REQUISITOS -->
+  <section class="req-section section" id="requisitos">
+    <div class="container">
+      <div class="label-tag">Requisitos</div>
+      <h2 class="display-md">¿A quién ayuda FinZür?</h2>
+      <p class="body-lg" style="color:var(--muted); margin-top:14px; max-width:520px">Diseñado para personas que ganan bien pero tienen sus finanzas desordenadas.</p>
+      <div class="req-grid">
+        <div class="req-card reveal">
+          <div class="req-icon">💰</div>
+          <h4>Ingresos comprobables</h4>
+          <p>Ingreso mensual mínimo de $15,000 MXN, ya sea como empleado, profesionista independiente o empresario.</p>
+        </div>
+        <div class="req-card reveal reveal-d1">
+          <div class="req-icon">💳</div>
+          <h4>Deuda en tarjetas</h4>
+          <p>Tener deuda activa en una o más tarjetas de crédito. El monto mínimo para consolidar es de $20,000 MXN.</p>
+        </div>
+        <div class="req-card reveal reveal-d2">
+          <div class="req-icon">📱</div>
+          <h4>Proceso digital</h4>
+          <p>CURP, INE y comprobante de ingresos. Todo se gestiona desde tu teléfono en menos de 15 minutos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RETIREMENT CALCULATOR -->
+  <section class="retiro-section" id="retiro" style="position:relative;">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dp-retiro" x="0" y="0" width="52" height="56" patternUnits="userSpaceOnUse"><polygon points="26,3 38,15 12,41 0,29" fill="none" stroke="#F8F7F3" stroke-width="0.6" opacity=".18"/><polygon points="40,17 52,29 26,55 14,43" fill="none" stroke="#2DD4A3" stroke-width="0.6" opacity=".2"/></pattern></defs><rect width="100%" height="100%" fill="url(#dp-retiro)"/></svg>
+    <div class="container">
+      <div class="label-tag dark">Plan de retiro</div>
+      <h2 class="display-md" style="color:var(--white); max-width:600px">Calcula tu patrimonio a los 65 años</h2>
+      <p style="color:rgba(255,255,255,.5); margin-top:12px; font-size:16px">Ingresa tu edad y ahorro mensual para ver cuánto acumularás con un rendimiento del 11% anual.</p>
+
+      <div class="retiro-grid">
+
+        <!-- ── INPUT PANEL ── -->
+        <div class="retiro-panel">
+          <div class="retiro-panel-title">Tu información</div>
+
+          <div class="retiro-field">
+            <span class="retiro-field-label">Tu edad actual</span>
+            <input type="number" class="retiro-input" id="retiro-edad" placeholder="Ej. 30" min="18" max="64"/>
+          </div>
+
+          <div class="retiro-field">
+            <span class="retiro-field-label">Ahorro mensual (MXN)</span>
+            <div class="retiro-prefix-wrap">
+              <span class="retiro-prefix">$</span>
+              <input type="number" class="retiro-input has-prefix" id="retiro-ahorro" placeholder="5,000" min="1"/>
+            </div>
+          </div>
+
+          <p class="retiro-notice">Rendimiento anual del 11% · Plazo hasta los 65 años · Interés compuesto mensual</p>
+          <button class="retiro-btn" onclick="calcRetiro()">Calcular mi Retiro →</button>
+        </div>
+
+        <!-- ── RESULTS PANEL ── -->
+        <div class="retiro-panel" id="retiro-results-panel">
+
+          <div class="retiro-placeholder" id="retiro-placeholder">
+            <div class="retiro-placeholder-icon">🏛️</div>
+            <p>Ingresa tu edad y ahorro mensual para ver tu proyección de retiro.</p>
+          </div>
+
+          <div class="retiro-results" id="retiro-results">
+            <div class="retiro-panel-title">Tu proyección de retiro</div>
+
+            <!-- Big savings banner -->
+            <div class="retiro-savings-banner">
+              <div class="retiro-sb-line">
+                <span class="retiro-sb-amount" id="retiro-total-display">$0</span>
+              </div>
+              <div class="retiro-sb-desc" id="retiro-sb-desc">acumulados a tus 65 años con 11% anual</div>
+            </div>
+
+            <!-- Stats: 2x2 grid -->
+            <div class="retiro-stats">
+              <div class="retiro-stat">
+                <div class="retiro-stat-num" id="retiro-aportado">$0</div>
+                <div class="retiro-stat-lbl">💰 Total aportado</div>
+              </div>
+              <div class="retiro-stat">
+                <div class="retiro-stat-num ac" id="retiro-intereses">$0</div>
+                <div class="retiro-stat-lbl">📈 Intereses ganados</div>
+              </div>
+              <div class="retiro-stat">
+                <div class="retiro-stat-num" id="retiro-years">— años</div>
+                <div class="retiro-stat-lbl">🗓️ Años de inversión</div>
+              </div>
+              <div class="retiro-stat">
+                <div class="retiro-stat-num ac">11%</div>
+                <div class="retiro-stat-lbl">⚡ Rendimiento anual</div>
+              </div>
+            </div>
+
+            <!-- Total acumulado highlight box -->
+            <div class="retiro-total-box">
+              <div class="retiro-total-icon">🏆</div>
+              <div>
+                <div class="retiro-total-amount" id="retiro-acumulado">$0</div>
+                <div class="retiro-total-desc">Total acumulado a tus 65 años · poder del interés compuesto</div>
+              </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="retiro-bar-section">
+              <div class="retiro-bar-title">Composición de tu patrimonio</div>
+              <div class="retiro-bar-track">
+                <div class="retiro-bar-fill" id="retiro-bar"></div>
+              </div>
+              <div class="retiro-bar-legend">
+                <div class="retiro-legend-item">
+                  <span class="retiro-legend-dot" style="background:var(--green)"></span>
+                  Capital: <strong id="retiro-pct-aportado" style="color:rgba(255,255,255,.7);margin-left:3px">0%</strong>
+                </div>
+                <div class="retiro-legend-item">
+                  <span class="retiro-legend-dot" style="background:var(--mint)"></span>
+                  Rendimientos: <strong id="retiro-pct-intereses" style="color:var(--mint);margin-left:3px">0%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="retiro-msg">🏛️ El tiempo es tu mejor aliado. Cuanto antes empiezes, más poderoso es el interés compuesto trabajando para ti.</div>
+
+            <button class="retiro-cta-btn" onclick="navigate('contacto')">Quiero empezar mi plan de retiro →</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="comp-section section">
+    <div class="container">
+      <div class="label-tag">Comparativa</div>
+      <h2 class="display-md">FinZür vs. pagar con tu banco</h2>
+      <p class="body-lg" style="color:var(--muted); margin-top:14px; max-width:560px">¿Por qué los mínimos no te sacan de deuda? Porque el banco no quiere que lo hagas.</p>
+      <div class="comp-table">
+        <div class="comp-header">
+          <div class="comp-header-cell">Característica</div>
+          <div class="comp-header-cell">Tu banco</div>
+          <div class="comp-header-cell highlight">FinZür Reset</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell feature">Tasa de interés anual</div>
+          <div class="comp-cell bad">50% – 80%</div>
+          <div class="comp-cell good">22% – 30%</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell feature">Número de pagos</div>
+          <div class="comp-cell neutral">3 a 6 tarjetas distintas</div>
+          <div class="comp-cell good"><span class="check-icon check-yes">✓</span>&nbsp;Una sola cuota</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell feature">Fondo de emergencia</div>
+          <div class="comp-cell bad"><span class="check-icon check-no">✗</span>&nbsp;No incluido</div>
+          <div class="comp-cell good"><span class="check-icon check-yes">✓</span>&nbsp;20% automático</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell feature">Asesoría financiera</div>
+          <div class="comp-cell bad"><span class="check-icon check-no">✗</span>&nbsp;No incluida</div>
+          <div class="comp-cell good"><span class="check-icon check-yes">✓</span>&nbsp;Asesor dedicado</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell feature">Salida estimada de deuda</div>
+          <div class="comp-cell bad">8 – 15 años</div>
+          <div class="comp-cell good">9 – 36 meses</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell feature">Educación financiera</div>
+          <div class="comp-cell bad"><span class="check-icon check-no">✗</span>&nbsp;No</div>
+          <div class="comp-cell good"><span class="check-icon check-yes">✓</span>&nbsp;Incluida en el plan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-section" style="position:relative;">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dp-testi" x="0" y="0" width="52" height="56" patternUnits="userSpaceOnUse"><polygon points="26,3 38,15 12,41 0,29" fill="none" stroke="#F8F7F3" stroke-width="0.6" opacity=".18"/><polygon points="40,17 52,29 26,55 14,43" fill="none" stroke="#2DD4A3" stroke-width="0.6" opacity=".2"/></pattern></defs><rect width="100%" height="100%" fill="url(#dp-testi)"/></svg>
+    <div class="container">
+      <div class="label-tag dark">Historias reales</div>
+      <h2 class="display-md" style="color:var(--white)">Personas que ya tomaron el control</h2>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Tenía 4 tarjetas y pagaba $8,000 al mes sin bajar la deuda. Con FinZür consolidé todo en $3,200 mensuales y ya tengo un fondo de emergencia."</p>
+          <div class="testi-avatar">
+            <div class="testi-av-circle">MA</div>
+            <div>
+              <div class="testi-name">María A.</div>
+              <div class="testi-detail">Gerente de ventas · CDMX</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-d1">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Lo que más me gustó fue el asesor. Me explicaron todo claramente y sin presión. En 3 meses ya vi resultados reales en mi estado de cuenta."</p>
+          <div class="testi-avatar">
+            <div class="testi-av-circle">JR</div>
+            <div>
+              <div class="testi-name">Jorge R.</div>
+              <div class="testi-detail">Contador · Monterrey</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-d2">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"No creía que fuera posible salir de deudas y ahorrar al mismo tiempo. Llevo 18 meses con FinZür y ya tengo $28,000 en mi fondo de emergencia."</p>
+          <div class="testi-avatar">
+            <div class="testi-av-circle">SL</div>
+            <div>
+              <div class="testi-name">Sofía L.</div>
+              <div class="testi-detail">Médico · Guadalajara</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM -->
+  <section class="eco-section section">
+    <div class="container">
+      <div class="label-tag">Ecosistema FinZür</div>
+      <h2 class="display-md" style="max-width:500px">Todo lo que necesitas para crecer financieramente</h2>
+      <p class="body-lg" style="color:var(--muted); margin-top:14px; max-width:540px">Tres productos diseñados para acompañarte en cada etapa de tu vida financiera.</p>
+      <div class="eco-grid" style="margin-top:56px">
+        <div class="eco-card eco-card-1 reveal">
+          <span class="eco-num">1</span>
+          <div class="eco-tag">FinZür Reset</div>
+          <div class="eco-card-title">Consolida y reorganiza</div>
+          <div class="eco-card-desc">Unifica tus deudas, reduce tu pago y empieza a construir tu fondo de emergencia desde el primer mes.</div>
+          <div class="eco-features">
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Consolidación de tarjetas</div>
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Fondo de emergencia 20%</div>
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Tasa desde 22% anual</div>
+          </div>
+          <button class="eco-cta-link" onclick="navigate('productos')">Ver FinZür Reset →</button>
+        </div>
+        <div class="eco-card eco-card-2 reveal reveal-d1">
+          <span class="eco-num">2</span>
+          <div class="eco-tag">FinZür Protect</div>
+          <div class="eco-card-title">Protege lo que construyes</div>
+          <div class="eco-card-desc">Seguros de vida y de gastos médicos diseñados para proteger tu patrimonio en construcción.</div>
+          <div class="eco-features">
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Seguro de vida accesible</div>
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Gastos médicos mayores</div>
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Desde $299 al mes</div>
+          </div>
+          <button class="eco-cta-link" onclick="navigate('productos')">Ver FinZür Protect →</button>
+        </div>
+        <div class="eco-card eco-card-3 reveal reveal-d2">
+          <span class="eco-num">3</span>
+          <div class="eco-tag">FinZür Growth</div>
+          <div class="eco-card-title">Invierte y construye</div>
+          <div class="eco-card-desc">Portafolios diversificados + Plan Personal de Retiro con deducción fiscal. Tu dinero trabajando para ti.</div>
+          <div class="eco-features">
+            <div class="eco-feature"><div class="eco-feature-dot"></div>PPR con deducción ISR</div>
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Portafolios desde $500</div>
+            <div class="eco-feature"><div class="eco-feature-dot"></div>Rendimientos 9%–12% anual</div>
+          </div>
+          <button class="eco-cta-link" onclick="navigate('productos')">Ver FinZür Growth →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>¿Listo para reorganizar<br/>tu vida financiera?</h2>
+        <p>En 30 segundos descubres cuánto puedes ahorrar. Sin compromisos, sin costo.</p>
+        <div class="cta-box-btns">
+          <button class="btn btn-mint btn-lg" onclick="scrollToCalc()">Calcula tu plan FinZür Reset</button>
+          <button class="btn btn-ghost btn-lg" onclick="navigate('contacto')">Hablar con un asesor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+</div><!-- /page-home -->
+
+<!-- ═══════════════════════════════════════
+     PAGE: PRODUCTOS
+═══════════════════════════════════════ -->
+<div class="page" id="page-productos">
+  <section class="prod-hero">
+    <div class="container">
+      <div class="label-tag dark">Ecosistema FinZür</div>
+      <h1 class="display-lg">Tres productos,<br/>un solo propósito</h1>
+      <p>Diseñados para llevarte del desorden financiero a la estabilidad, y de la estabilidad al patrimonio.</p>
+      <div style="margin-top:24px">
+        <button class="btn btn-outline btn-sm" style="border-color:rgba(45,212,163,.4);color:var(--mint)" onclick="document.getElementById('calculadora-ppr').scrollIntoView({behavior:'smooth'})">Calcular ahorro fiscal PPR →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESET -->
+  <section class="product-section">
+    <div class="container">
+      <div class="prod-grid">
+        <div class="prod-info">
+          <div class="prod-tag">Producto 01 — FinZür Reset</div>
+          <h2 class="prod-title">Consolida tu deuda.<br/>Construye tu fondo.</h2>
+          <p class="prod-desc">FinZür Reset unifica todas tus deudas de tarjetas en un solo crédito con tasa competitiva. Pagas una mensualidad y el 20% se va directo a tu fondo de emergencia con rendimiento del 9% anual.</p>
+          <div class="prod-benefits">
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Consolida hasta 6 tarjetas en un solo crédito</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Tasa desde 22% anual según tu score crediticio</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Plazo flexible: 9, 12, 18, 24 o 36 meses</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Fondo de emergencia automático con 9% de rendimiento</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Asesor financiero dedicado durante todo el plan</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Sin consulta a buró en el primer paso</span></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="scrollToCalc();navigate('home')">Calcular mi plan</button>
+            <button class="btn btn-outline" onclick="navigate('como-funciona')">Cómo funciona →</button>
+          </div>
+        </div>
+        <div class="pv-card">
+          <div class="pv-label">Simulación Plan Reset</div>
+          <div class="pv-mini-chart">
+            <div class="pv-bar" style="height:100%;background:rgba(255,255,255,0.2)"></div>
+            <div class="pv-bar" style="height:85%;background:rgba(255,255,255,0.18)"></div>
+            <div class="pv-bar" style="height:70%;background:rgba(255,255,255,0.16)"></div>
+            <div class="pv-bar" style="height:55%;background:rgba(255,255,255,0.14)"></div>
+            <div class="pv-bar" style="height:38%;background:rgba(45,212,163,0.5)"></div>
+            <div class="pv-bar" style="height:20%;background:rgba(45,212,163,0.7)"></div>
+            <div class="pv-bar" style="height:5%;background:var(--mint)"></div>
+          </div>
+          <div class="pv-big-num">$0</div>
+          <div class="pv-big-sub">Deuda al terminar el plan</div>
+          <div class="pv-rows">
+            <div class="pv-row"><span class="pv-row-lbl">Deuda original</span><span class="pv-row-val">$60,000</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">Pago mensual</span><span class="pv-row-val">$2,840</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">Fondo acumulado</span><span class="pv-row-val">$18,400</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">Ahorro en intereses</span><span class="pv-row-val">$41,200</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTECT -->
+  <section class="product-section">
+    <div class="container">
+      <div class="prod-grid reverse">
+        <div class="pv-card pv-card-2">
+          <div class="pv-label">Cobertura activa</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+            <div style="background:rgba(45,212,163,0.1);border:1px solid rgba(45,212,163,0.2);border-radius:var(--r-md);padding:14px">
+              <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:4px">Vida</div>
+              <div style="font-family:var(--ff-display);font-size:20px;font-weight:700;color:var(--mint)">$1M MXN</div>
+            </div>
+            <div style="background:rgba(45,212,163,0.1);border:1px solid rgba(45,212,163,0.2);border-radius:var(--r-md);padding:14px">
+              <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:4px">GMM</div>
+              <div style="font-family:var(--ff-display);font-size:20px;font-weight:700;color:var(--mint)">$5M MXN</div>
+            </div>
+          </div>
+          <div class="pv-rows">
+            <div class="pv-row"><span class="pv-row-lbl">Prima mensual</span><span class="pv-row-val">$699 MXN</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">Accidentes</span><span class="pv-row-val" style="color:var(--mint)">Incluido</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">Sin examen médico</span><span class="pv-row-val" style="color:var(--mint)">✓</span></div>
+          </div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-tag">Producto 02 — FinZür Protect</div>
+          <h2 class="prod-title">Protege lo que estás<br/>construyendo.</h2>
+          <p class="prod-desc">Cuando empiezas a construir patrimonio, protegerlo es igual de importante. FinZür Protect ofrece seguros de vida y gastos médicos mayores pensados para personas activas y sus familias.</p>
+          <div class="prod-benefits">
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Seguro de vida desde $299 MXN al mes</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Gastos Médicos Mayores hasta $5M MXN</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Sin examen médico previo hasta los 55 años</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Pago mensual, sin anualidad obligatoria</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Cobertura de accidentes incluida</span></div>
+          </div>
+          <button class="btn btn-primary" onclick="navigate('contacto')">Cotizar mi seguro →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROWTH -->
+  <section class="product-section">
+    <div class="container">
+      <div class="prod-grid">
+        <div class="prod-info">
+          <div class="prod-tag">Producto 03 — FinZür Growth</div>
+          <h2 class="prod-title">Invierte y construye<br/>tu patrimonio.</h2>
+          <p class="prod-desc">Una vez que tu deuda está bajo control, es momento de hacer crecer tu dinero. FinZür Growth incluye portafolios de inversión diversificados y Planes Personales de Retiro (PPR) con deducciones fiscales, todo en un solo lugar.</p>
+          <div class="prod-benefits">
+            <div class="prod-benefit"><div class="pb-check">✓</div><span><strong>PPR (Plan Personal de Retiro)</strong> — deduce hasta $152,000 MXN anuales de impuestos</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Portafolios conservador, moderado y agresivo desde $2,000 MXN mensuales</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Rendimiento estimado del 8%–13% anual según perfil</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Liquidez en portafolios de inversión desde $200,000 MXN</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Dashboard de rendimientos y proyección de retiro en tiempo real</span></div>
+            <div class="prod-benefit"><div class="pb-check">✓</div><span>Asesor dedicado para estrategia fiscal y de inversión</span></div>
+          </div>
+          <div style="background:rgba(3,72,55,0.05);border:1px solid rgba(3,72,55,0.1);border-radius:12px;padding:14px 18px;margin-bottom:28px;display:flex;align-items:flex-start;gap:12px">
+            <span style="font-size:18px;flex-shrink:0;margin-top:1px">🔒</span>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Tu dinero siempre protegido</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.55;margin:0">Todos tus activos están resguardados en <strong style="color:var(--text)">fideicomisos regulados</strong> bajo supervisión de la CNBV. Tu patrimonio está legalmente separado de los activos de FinZür — nunca en riesgo, siempre accesible.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="navigate('contacto')">Quiero empezar →</button>
+            <button class="btn btn-outline" onclick="navigate('contacto')">Calcular deducción PPR</button>
+          </div>
+        </div>
+        <div class="pv-card pv-card-3">
+          <!-- PPR highlight -->
+          <div class="pv-label">Plan Personal de Retiro · PPR</div>
+          <div style="background:rgba(45,212,163,0.12);border:1px solid rgba(45,212,163,0.25);border-radius:12px;padding:14px;margin-bottom:14px">
+            <div style="font-size:10px;color:rgba(45,212,163,0.7);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Deducción fiscal anual</div>
+            <div class="pv-big-num" style="font-size:28px;">$152,000</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px">MXN deducibles de impuestos ISR</div>
+          </div>
+          <!-- Portafolio -->
+          <div class="pv-label" style="margin-top:4px">Portafolio Moderado · 11.4% anual</div>
+          <div class="pv-mini-chart" style="margin-bottom:12px">
+            <div class="pv-bar" style="height:40%;background:rgba(45,212,163,0.3)"></div>
+            <div class="pv-bar" style="height:50%;background:rgba(45,212,163,0.4)"></div>
+            <div class="pv-bar" style="height:55%;background:rgba(45,212,163,0.5)"></div>
+            <div class="pv-bar" style="height:65%;background:rgba(45,212,163,0.6)"></div>
+            <div class="pv-bar" style="height:80%;background:rgba(45,212,163,0.75)"></div>
+            <div class="pv-bar" style="height:100%;background:var(--mint)"></div>
+          </div>
+          <div class="pv-rows">
+            <div class="pv-row"><span class="pv-row-lbl">PPR · Retiro largo plazo</span><span class="pv-row-val" style="color:var(--mint)">+deduc. fiscal</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">CETES y deuda gov.</span><span class="pv-row-val">35%</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">ETFs nacionales</span><span class="pv-row-val">35%</span></div>
+            <div class="pv-row"><span class="pv-row-lbl">ETFs globales</span><span class="pv-row-val">30%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CALCULADORA PPR -->
+  <section class="ppr-section" id="calculadora-ppr">
+    <div class="ppr-inner">
+
+      <!-- Hero -->
+      <div class="ppr-hero">
+        <div class="ppr-badge"><span class="ppr-badge-dot"></span>Calculadora fiscal 2026</div>
+        <h2 class="ppr-h1">Descubre cuánto ahorras<br/>en impuestos con tu <span class="ppr-accent">PPR</span></h2>
+        <p class="ppr-subtitle">Simula en menos de 1 minuto cuánto baja tu ISR anual al invertir para tu retiro.</p>
+        <p class="ppr-tag">Personas físicas · México · Art. 151 Fracc. V LISR</p>
+      </div>
+
+      <!-- Formulario -->
+      <div class="ppr-card">
+        <div class="ppr-card-header">
+          <div class="ppr-card-title">Tu información fiscal</div>
+          <div class="ppr-card-desc">Ingresa tus datos personales, no los de tu empresa. Si eres dueño de negocio, usa tus ingresos personales acumulables declarados.</div>
+        </div>
+
+        <!-- Régimen -->
+        <div class="ppr-field">
+          <label class="ppr-label" for="ppr-regimen">Régimen fiscal <span style="color:#ef4444">*</span></label>
+          <div class="ppr-select-wrap" id="ppr-regimen-wrap">
+            <select class="ppr-select" id="ppr-regimen" onchange="pprRegChange()">
+              <option value="">Selecciona tu régimen fiscal</option>
+              <option value="sueldos">Sueldos y salarios</option>
+              <option value="actividad">Actividad empresarial y profesional</option>
+              <option value="arrendamiento">Arrendamiento</option>
+              <option value="resico">RESICO</option>
+              <option value="otro">Otro</option>
+            </select>
+            <svg class="ppr-select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="#8e8ea8" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="ppr-error" id="ppr-err-regimen" style="display:none"></span>
+          <div class="ppr-alert ppr-alert-info" id="ppr-aviso-regimen" style="display:none;margin-top:10px"></div>
+        </div>
+
+        <!-- Ingreso anual -->
+        <div class="ppr-field">
+          <label class="ppr-label" for="ppr-ingreso">Ingreso anual acumulable personal <span style="color:#ef4444">*</span></label>
+          <span class="ppr-hint">El ingreso total que declaras como persona física.</span>
+          <div class="ppr-money-wrap">
+            <span class="ppr-prefix">$</span>
+            <input type="text" inputmode="numeric" class="ppr-input" id="ppr-ingreso" placeholder="0" oninput="pprFmtMoney(this)" onfocus="pprMoneyFocus(this)" onblur="pprMoneyBlur(this)"/>
+            <span class="ppr-suffix">MXN</span>
+          </div>
+          <span class="ppr-error" id="ppr-err-ingreso" style="display:none"></span>
+        </div>
+
+        <!-- ISR retenido -->
+        <div class="ppr-field">
+          <label class="ppr-label" for="ppr-retenido">ISR retenido o pagado durante el año</label>
+          <span class="ppr-hint">Opcional. Si lo conoces, la estimación de devolución será más precisa.</span>
+          <div class="ppr-money-wrap">
+            <span class="ppr-prefix">$</span>
+            <input type="text" inputmode="numeric" class="ppr-input" id="ppr-retenido" placeholder="0" oninput="pprFmtMoney(this)" onfocus="pprMoneyFocus(this)" onblur="pprMoneyBlur(this)"/>
+            <span class="ppr-suffix">MXN</span>
+          </div>
+          <span class="ppr-error" id="ppr-err-retenido" style="display:none"></span>
+        </div>
+
+        <!-- Aportación PPR -->
+        <div class="ppr-field">
+          <label class="ppr-label" for="ppr-aportacion">Aportación anual al PPR <span style="color:#ef4444">*</span></label>
+          <span class="ppr-hint">Monto que planeas aportar a tu Plan Personal de Retiro.</span>
+          <div class="ppr-money-wrap">
+            <span class="ppr-prefix">$</span>
+            <input type="text" inputmode="numeric" class="ppr-input" id="ppr-aportacion" placeholder="0" oninput="pprFmtMoney(this)" onfocus="pprMoneyFocus(this)" onblur="pprMoneyBlur(this)"/>
+            <span class="ppr-suffix">MXN</span>
+          </div>
+          <span class="ppr-error" id="ppr-err-aportacion" style="display:none"></span>
+        </div>
+
+        <!-- Botones -->
+        <div class="ppr-btn-row">
+          <button class="ppr-btn-primary" onclick="pprCalcular()">Calcular mi ahorro fiscal</button>
+          <button class="ppr-btn-ghost" id="ppr-reset-btn" onclick="pprReset()" style="display:none">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div class="ppr-results" id="ppr-results">
+        <h3 class="ppr-results-title">Tu estimación fiscal</h3>
+        <div class="ppr-alert ppr-alert-warning" id="ppr-results-aviso" style="display:none"></div>
+
+        <!-- Narrativa -->
+        <div class="ppr-narrative" id="ppr-narrative"></div>
+
+        <!-- Cards métricas -->
+        <div class="ppr-card-grid" id="ppr-cards"></div>
+
+        <!-- Comparativa -->
+        <div class="ppr-compare-card">
+          <div class="ppr-compare-title">Comparativa de ISR</div>
+          <div class="ppr-compare-row">
+            <div class="ppr-compare-label"><span>Sin PPR</span><span id="ppr-cmp-antes">$0</span></div>
+            <div class="ppr-bar-track"><div class="ppr-bar-fill" id="ppr-bar-antes" style="width:100%;background:#5c5c74"></div></div>
+          </div>
+          <div class="ppr-compare-row">
+            <div class="ppr-compare-label">
+              <span style="display:flex;align-items:center;gap:8px">Con PPR <span class="ppr-tag-pill" id="ppr-ahorro-tag"></span></span>
+              <span id="ppr-cmp-despues">$0</span>
+            </div>
+            <div class="ppr-bar-track"><div class="ppr-bar-fill" id="ppr-bar-despues" style="width:0%;background:#10b981"></div></div>
+          </div>
+        </div>
+
+        <p class="ppr-disclaimer">Esta es una estimación. El resultado final depende de tu régimen, ingresos acumulables reales, pagos provisionales, retenciones y la declaración anual validada por el SAT.</p>
+      </div>
+
+      <!-- CTA -->
+      <div class="ppr-cta-box">
+        <h3 class="ppr-cta-h2">Tu ahorro fiscal es solo el comienzo</h3>
+        <p class="ppr-cta-p">Cada peso que aportas a tu PPR no solo reduce lo que pagas de impuestos hoy — también construye tu patrimonio y tu tranquilidad financiera para el futuro.</p>
+        <p class="ppr-cta-p">¿Quieres saber cuánto deberías aportar realmente para maximizar tu beneficio fiscal y construir tu retiro?</p>
+        <button class="ppr-cta-btn" onclick="navigate('contacto')">Agenda una asesoría personalizada →</button>
+        <p class="ppr-legal">Calculadora basada en la tarifa anual ISR y valores de UMA vigentes para el ejercicio 2026 (Art. 151 Fracc. V LISR). No constituye asesoría fiscal.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+</div><!-- /page-productos -->
+
+<!-- ═══════════════════════════════════════
+     PAGE: CÓMO FUNCIONA
+═══════════════════════════════════════ -->
+<div class="page" id="page-como-funciona">
+  <section class="how-hero">
+    <div class="container">
+      <div class="label-tag">El proceso</div>
+      <h1 class="display-lg">Así funciona<br/><em class="accent">FinZür Reset</em></h1>
+      <p class="body-lg" style="color:var(--muted);margin-top:16px;max-width:520px">Un proceso claro, transparente y digital que te lleva del desorden al control en semanas.</p>
+    </div>
+  </section>
+
+  <section class="how-steps">
+    <div class="container">
+      <div class="how-step-item reveal">
+        <div class="how-step-num">1</div>
+        <div class="how-step-content">
+          <h3>Calcula tu plan gratis</h3>
+          <p>Sin registrarte ni dar datos sensibles, ingresa el monto de tus deudas y descubre en 30 segundos cuánto pagarías con FinZür Reset vs. seguir con tus tarjetas. La calculadora simula el crédito, el fondo de emergencia y el ahorro total en intereses.</p>
+          <div class="how-step-detail">
+            <span class="how-step-chip">Tarda 30 segundos</span>
+            <span class="how-step-chip">Sin registro previo</span>
+            <span class="how-step-chip">Resultado inmediato</span>
+          </div>
+        </div>
+      </div>
+      <div class="how-step-item reveal">
+        <div class="how-step-num">2</div>
+        <div class="how-step-content">
+          <h3>Precalificación digital</h3>
+          <p>Con solo tu nombre, teléfono e ingreso mensual hacemos una precalificación preliminar para ver si puedes acceder a FinZür Reset. Este paso no consulta el buró de crédito y te damos una respuesta en menos de 2 horas hábiles.</p>
+          <div class="how-step-detail">
+            <span class="how-step-chip">Sin consulta a buró</span>
+            <span class="how-step-chip">Respuesta en 2 horas</span>
+            <span class="how-step-chip">100% digital</span>
+          </div>
+        </div>
+      </div>
+      <div class="how-step-item reveal">
+        <div class="how-step-num">3</div>
+        <div class="how-step-content">
+          <h3>Propuesta personalizada</h3>
+          <p>Un asesor financiero certificado de FinZür contacta contigo para diseñar tu propuesta definitiva. Analizamos tus deudas, score crediticio, ingresos y objetivos para ofrecerte el mejor plan posible: monto, plazo, tasa y distribución del fondo.</p>
+          <div class="how-step-detail">
+            <span class="how-step-chip">Asesor dedicado</span>
+            <span class="how-step-chip">Plan personalizado</span>
+            <span class="how-step-chip">Sin presiones</span>
+          </div>
+        </div>
+      </div>
+      <div class="how-step-item reveal">
+        <div class="how-step-num">4</div>
+        <div class="how-step-content">
+          <h3>Inicio de tu plan financiero</h3>
+          <p>Aceptas la propuesta, firmas el contrato digitalmente con tu e.firma y en 5 días hábiles los recursos se depositan directamente a tus tarjetas para liquidarlas. Tu único pago mensual a FinZür comienza el siguiente ciclo.</p>
+          <div class="how-step-detail">
+            <span class="how-step-chip">Firma digital</span>
+            <span class="how-step-chip">Depósito en 5 días</span>
+            <span class="how-step-chip">Seguimiento mensual</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-visual-section">
+    <div class="container">
+      <div class="label-tag">Lo que incluye</div>
+      <h2 class="display-md">Más que un préstamo,<br/>un plan de vida</h2>
+      <div class="how-visual-grid" style="margin-top:48px">
+        <div class="how-visual-card reveal">
+          <div class="hvc-icon">🧮</div>
+          <div class="hvc-title">Calculadora inteligente</div>
+          <div class="hvc-desc">Simulación en tiempo real que te muestra exactamente cuánto pagarás, cuánto ahorrarás y qué fondo acumularás al terminar.</div>
+        </div>
+        <div class="how-visual-card reveal reveal-d1">
+          <div class="hvc-icon">👤</div>
+          <div class="hvc-title">Asesor financiero</div>
+          <div class="hvc-desc">Un profesional certificado te acompaña durante todo el plan, responde tus dudas y te ayuda a tomar las mejores decisiones.</div>
+        </div>
+        <div class="how-visual-card reveal reveal-d2">
+          <div class="hvc-icon">📊</div>
+          <div class="hvc-title">Dashboard de progreso</div>
+          <div class="hvc-desc">Visualiza en tiempo real cómo baja tu deuda y crece tu fondo. Gamificación financiera que mantiene tu motivación alta.</div>
+        </div>
+        <div class="how-visual-card reveal reveal-d3">
+          <div class="hvc-icon">📚</div>
+          <div class="hvc-title">Educación financiera</div>
+          <div class="hvc-desc">Artículos, guías y mini-cursos integrados en tu plan para que entiendas el dinero y nunca vuelvas a endeudarte de la misma forma.</div>
+        </div>
+        <div class="how-visual-card reveal">
+          <div class="hvc-icon">🔔</div>
+          <div class="hvc-title">Alertas y recordatorios</div>
+          <div class="hvc-desc">Notificaciones inteligentes para que nunca falles un pago, aproveches oportunidades y mantengas tu fondo creciendo.</div>
+        </div>
+        <div class="how-visual-card reveal reveal-d1">
+          <div class="hvc-icon">🌱</div>
+          <div class="hvc-title">Siguiente etapa financiera</div>
+          <div class="hvc-desc">Al terminar tu plan Reset, automáticamente te presentamos opciones para pasar a FinZür Protect y FinZür Growth.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>¿Entendiste cómo funciona?<br/>Da el primer paso.</h2>
+        <p>La calculadora es gratis, no pide datos bancarios y te da resultados en 30 segundos.</p>
+        <div class="cta-box-btns">
+          <button class="btn btn-mint btn-lg" onclick="navigate('home');scrollToCalc()">Calcular mi plan ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-como-funciona -->
+
+<!-- ═══════════════════════════════════════
+     PAGE: RECURSOS
+═══════════════════════════════════════ -->
+<div class="page" id="page-recursos">
+  <section class="recursos-hero">
+    <div class="container">
+      <div class="label-tag">Hub educativo</div>
+      <h1 class="display-lg">Aprende a manejar<br/>tu dinero con inteligencia</h1>
+      <p class="body-lg" style="color:var(--muted);margin-top:14px;max-width:500px">Guías, artículos y herramientas para que tomes el control de tus finanzas personales.</p>
+      <div class="recursos-filters">
+        <button class="filter-pill active">Todo</button>
+        <button class="filter-pill">Deudas</button>
+        <button class="filter-pill">Ahorro</button>
+        <button class="filter-pill">Inversión</button>
+        <button class="filter-pill">Educación</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="recursos-grid">
+    <div class="container">
+      <div class="recursos-cards">
+        <div class="art-card art-featured">
+          <div class="art-card-img art-card-img-1"><span>💳</span></div>
+          <div class="art-card-body" style="padding:36px">
+            <div class="art-category">Deudas · Lectura de 8 min</div>
+            <div class="art-title" style="font-size:28px;margin-bottom:12px">La trampa del pago mínimo: por qué nunca terminas de pagar tu tarjeta</div>
+            <div class="art-excerpt" style="font-size:15px">La mayoría de las personas que tienen deudas en tarjetas de crédito no saben que al pagar solo el mínimo pueden tardar más de 10 años en liquidar una deuda de $30,000. Te explicamos la matemática detrás y qué hacer al respecto.</div>
+            <div class="art-meta">
+              <span>Finanzas personales · 8 min de lectura</span>
+              <button class="art-read">Leer artículo →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-card">
+          <div class="art-card-img art-card-img-2"><span>🌱</span></div>
+          <div class="art-card-body">
+            <div class="art-category">Ahorro · 5 min</div>
+            <div class="art-title">Cómo construir un fondo de emergencia si vives al día</div>
+            <div class="art-excerpt">No necesitas ganar más para ahorrar. Te mostramos el método de los micro-ahorros y cómo el 20% de tu pago puede convertirse en tu red de seguridad.</div>
+            <div class="art-meta">
+              <span>Mar 2025</span>
+              <button class="art-read">Leer →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-card">
+          <div class="art-card-img art-card-img-3"><span>❌</span></div>
+          <div class="art-card-body">
+            <div class="art-category">Educación · 6 min</div>
+            <div class="art-title">Los 7 errores financieros más comunes y cómo evitarlos</div>
+            <div class="art-excerpt">Desde no tener presupuesto hasta usar la tarjeta para gastos del día a día. Identificamos los errores que más afectan a las familias mexicanas.</div>
+            <div class="art-meta">
+              <span>Feb 2025</span>
+              <button class="art-read">Leer →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-card">
+          <div class="art-card-img art-card-img-4"><span>📈</span></div>
+          <div class="art-card-body">
+            <div class="art-category">Inversión · 7 min</div>
+            <div class="art-title">Cómo empezar a invertir desde $500 pesos al mes</div>
+            <div class="art-excerpt">No necesitas ser experto ni tener mucho dinero. Esta guía para principiantes explica dónde invertir de forma segura y qué rendimientos esperar.</div>
+            <div class="art-meta">
+              <span>Ene 2025</span>
+              <button class="art-read">Leer →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-card">
+          <div class="art-card-img art-card-img-5"><span>🏦</span></div>
+          <div class="art-card-body">
+            <div class="art-category">Deudas · 4 min</div>
+            <div class="art-title">Consolidación de deudas: qué es y cuándo conviene hacerlo</div>
+            <div class="art-excerpt">Te explicamos de forma simple qué significa consolidar, los requisitos básicos y en qué casos es la mejor opción para salir de deudas.</div>
+            <div class="art-meta">
+              <span>Dic 2024</span>
+              <button class="art-read">Leer →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-card">
+          <div class="art-card-img art-card-img-6"><span>📊</span></div>
+          <div class="art-card-body">
+            <div class="art-category">Ahorro · 5 min</div>
+            <div class="art-title">El método 50/30/20 explicado para el contexto mexicano</div>
+            <div class="art-excerpt">La regla de las finanzas personales más efectiva adaptada a la realidad de los ingresos y gastos en México. Con ejemplos reales.</div>
+            <div class="art-meta">
+              <span>Nov 2024</span>
+              <button class="art-read">Leer →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guides-section">
+    <div class="container">
+      <div class="label-tag dark">Guías descargables</div>
+      <h2 class="display-md" style="color:var(--white)">Herramientas para tu bolsillo</h2>
+      <div class="guides-grid">
+        <div class="guide-card">
+          <div class="guide-icon">📋</div>
+          <div class="guide-title">Plantilla de presupuesto mensual</div>
+          <div class="guide-desc">Hoja de cálculo lista para usar y controlar tus gastos.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-icon">🧮</div>
+          <div class="guide-title">Calculadora de intereses</div>
+          <div class="guide-desc">Descubre cuánto pagas de intereses en cada tarjeta.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-icon">📚</div>
+          <div class="guide-title">Guía para salir de deudas</div>
+          <div class="guide-desc">PDF con el método de los 90 días para reorganizar tus finanzas.</div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-icon">🎯</div>
+          <div class="guide-title">Plan de metas financieras</div>
+          <div class="guide-desc">Template para definir y rastrear tus objetivos a 1, 3 y 5 años.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-recursos -->
+
+<!-- ═══════════════════════════════════════
+     PAGE: SOBRE FinZür
+═══════════════════════════════════════ -->
+<div class="page" id="page-sobre">
+  <section class="sobre-hero">
+    <div class="container container-sm">
+      <div class="label-tag dark">Nuestra historia</div>
+      <h1 class="display-lg">Nacimos para cambiar<br/>la relación de México<br/>con el dinero.</h1>
+      <p>FinZür existe porque millones de personas que trabajan duro merecen mejores herramientas financieras que las que ofrece el sistema bancario tradicional.</p>
+    </div>
+  </section>
+
+  <section class="mision-section">
+    <div class="container">
+      <div class="mision-grid">
+        <div class="mision-text">
+          <div class="label-tag">Nuestra misión</div>
+          <h2>Ayudar a las personas a pasar del desorden financiero al patrimonio.</h2>
+          <p>En México, el 65% de los usuarios de tarjetas de crédito pagan solo el mínimo cada mes. No porque no quieran salir de deudas, sino porque el sistema bancario no tiene incentivos para ayudarlos a hacerlo.</p>
+          <p>FinZür nació para cambiar esa ecuación. Creamos un modelo donde ganamos cuando tú ganas: cuando sales de deudas, construyes ahorro e inviertes. Cuando tú prosperas, nosotros crecemos.</p>
+          <p>No somos una reparadora de crédito ni un banco tradicional. Somos una plataforma tecnológica de acompañamiento financiero que usa tecnología, educación y asesoría humana para transformar vidas.</p>
+        </div>
+        <div>
+          <div class="label-tag">Nuestros valores</div>
+          <div class="mision-values">
+            <div class="mision-val">
+              <div class="mv-icon">🔍</div>
+              <div><div class="mv-title">Transparencia radical</div><div class="mv-desc">Sin letras chiquitas. Te explicamos cada número, cada comisión y cada decisión para que tú tomes el control.</div></div>
+            </div>
+            <div class="mision-val">
+              <div class="mv-icon">🤝</div>
+              <div><div class="mv-title">Alineación de intereses</div><div class="mv-desc">Ganamos cuando tú progresas. Nuestro modelo de negocio está diseñado para que tu éxito sea nuestro éxito.</div></div>
+            </div>
+            <div class="mision-val">
+              <div class="mv-icon">📚</div>
+              <div><div class="mv-title">Educación primero</div><div class="mv-desc">Antes de firmar cualquier producto, nos aseguramos de que entiendas exactamente qué estás haciendo y por qué.</div></div>
+            </div>
+            <div class="mision-val">
+              <div class="mv-icon">⚡</div>
+              <div><div class="mv-title">Tecnología con propósito</div><div class="mv-desc">Usamos la tecnología no para complicar, sino para simplificar. Para que tomar buenas decisiones financieras sea tan fácil como ordenar comida a domicilio.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers-section">
+    <div class="container">
+      <div class="numbers-grid">
+        <div class="num-item">
+          <div class="num-big">+8,400</div>
+          <div class="num-lbl">Personas con plan activo</div>
+        </div>
+        <div class="num-item">
+          <div class="num-big">$2.1B</div>
+          <div class="num-lbl">MXN en deudas consolidadas</div>
+        </div>
+        <div class="num-item">
+          <div class="num-big">94%</div>
+          <div class="num-lbl">Tasa de satisfacción</div>
+        </div>
+        <div class="num-item">
+          <div class="num-big">$380M</div>
+          <div class="num-lbl">MXN en fondos acumulados</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey-section">
+    <div class="container">
+      <div class="label-tag">Nuestra historia</div>
+      <h2 class="display-md">El camino de FinZür</h2>
+      <div class="journey-timeline">
+        <div class="jt-item">
+          <div class="jt-year">2021</div>
+          <div class="jt-content">
+            <h4>El problema que nos unió</h4>
+            <p>Tres exbanqueros y un desarrollador de software se reúnen en CDMX. Todos habían visto de cerca cómo el sistema bancario diseñaba productos para mantener a las personas endeudadas, no para ayudarlas a salir.</p>
+          </div>
+        </div>
+        <div class="jt-item">
+          <div class="jt-year">2022</div>
+          <div class="jt-content">
+            <h4>Primera versión de FinZür Reset</h4>
+            <p>Lanzamos el producto mínimo viable con 50 usuarios beta en Monterrey. Los resultados superaron todas las expectativas: 89% completaron su plan en el plazo acordado.</p>
+          </div>
+        </div>
+        <div class="jt-item">
+          <div class="jt-year">2023</div>
+          <div class="jt-content">
+            <h4>Expansión nacional</h4>
+            <p>Con una ronda de financiamiento Serie A de $12M USD, expandimos operaciones a las 5 ciudades principales de México y lanzamos FinZür Protect con seguros de vida integrados.</p>
+          </div>
+        </div>
+        <div class="jt-item">
+          <div class="jt-year">2024</div>
+          <div class="jt-content">
+            <h4>FinZür Growth y +8,000 clientes</h4>
+            <p>Lanzamos el módulo de inversión para clientes que terminaron su plan Reset. Cruzamos los 8,000 usuarios activos y los $2,000 millones de pesos en deudas consolidadas.</p>
+          </div>
+        </div>
+        <div class="jt-item">
+          <div class="jt-year">2025</div>
+          <div class="jt-content">
+            <h4>El futuro del patrimonio en México</h4>
+            <p>Trabajamos en FinZür Home (créditos hipotecarios para clientes Growth) y FinZür Business (finanzas para microempresarios). La misión continúa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+      <div class="label-tag">El equipo</div>
+      <h2 class="display-md">Las personas detrás del plan</h2>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-avatar ta-1">AR</div>
+          <div class="team-name">Alejandro Reyes</div>
+          <div class="team-role">CEO & Co-Founder</div>
+          <div class="team-bio">Ex VP de Crédito en BBVA México. 15 años en banca retail. Decidió usar ese conocimiento para ayudar a las personas, no al banco.</div>
+        </div>
+        <div class="team-card reveal reveal-d1">
+          <div class="team-avatar ta-2">CM</div>
+          <div class="team-name">Carolina Medina</div>
+          <div class="team-role">CPO & Co-Founder</div>
+          <div class="team-bio">Exdirectora de producto en Kueski. Diseñó los sistemas de scoring para más de 2 millones de usuarios de crédito digital en México.</div>
+        </div>
+        <div class="team-card reveal reveal-d2">
+          <div class="team-avatar ta-3">DV</div>
+          <div class="team-name">Diego Vargas</div>
+          <div class="team-role">CTO & Co-Founder</div>
+          <div class="team-bio">Ingeniero en sistemas por el Tec de Monterrey. Construyó la infraestructura de pagos de una de las principales fintechs latinoamericanas antes de FinZür.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-sobre -->
+
+<!-- ═══════════════════════════════════════
+     PAGE: CONTACTO
+═══════════════════════════════════════ -->
+<div class="page" id="page-contacto">
+  <section class="contact-hero">
+    <div class="container">
+      <div class="label-tag">Contacto</div>
+      <h1 class="display-lg">Hablemos de<br/>tu plan financiero</h1>
+      <p class="body-lg" style="color:var(--muted);margin-top:14px">Un asesor real te responde en menos de 24 horas. Sin presiones, sin compromisos.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Múltiples formas de contactarnos</h3>
+        <p>Elige la que más cómoda te resulte. Todos nuestros canales tienen tiempos de respuesta garantizados.</p>
+        <div class="contact-channels">
+          <div class="contact-channel">
+            <div class="cc-icon cc-green">💬</div>
+            <div>
+              <div class="cc-label">WhatsApp Business</div>
+              <div class="cc-value">+52 55 1234 5678</div>
+            </div>
+          </div>
+          <div class="contact-channel">
+            <div class="cc-icon cc-mint">📧</div>
+            <div>
+              <div class="cc-label">Correo electrónico</div>
+              <div class="cc-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0e6661626f4e686760747b7c206376">[email&#160;protected]</a></div>
+            </div>
+          </div>
+          <div class="contact-channel">
+            <div class="cc-icon cc-green">📞</div>
+            <div>
+              <div class="cc-label">Teléfono directo</div>
+              <div class="cc-value">800 FinZür (800 346 987)</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:32px;padding:24px;background:var(--white);border:1px solid var(--border-lt);border-radius:var(--r-lg)">
+          <div class="label-tag" style="margin-bottom:12px">¿Quieres calcular primero?</div>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Usa nuestra calculadora gratuita y llega a la llamada con tu plan en mano.</p>
+          <button class="btn btn-primary btn-full" onclick="navigate('home');setTimeout(scrollToCalc,400)">Ir a la calculadora →</button>
+        </div>
+      </div>
+
+      <div class="contact-form-card" id="contactFormCard">
+        <h3>Escríbenos directamente</h3>
+        <p>Cuéntanos tu situación y un asesor especializado te contesta en 24 horas.</p>
+        <div id="contactFormContent">
+          <div class="form-group">
+            <label class="form-label">Nombre completo</label>
+            <input type="text" class="form-input" id="cf-name" placeholder="Tu nombre completo"/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
+              <input type="tel" class="form-input" id="cf-phone" placeholder="+52 55 0000 0000"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correo electrónico</label>
+              <input type="email" class="form-input" id="cf-email" placeholder="tu@email.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">¿En qué te podemos ayudar?</label>
+            <select class="form-input form-select" id="cf-topic">
+              <option value="">Selecciona un tema</option>
+              <option>FinZür Reset — Consolidación de deudas</option>
+              <option>FinZür Protect — Seguros</option>
+              <option>FinZür Growth — Inversiones</option>
+              <option>Otra consulta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">¿Cuánto debes en tarjetas? (Opcional)</label>
+            <select class="form-input form-select" id="cf-debt">
+              <option value="">Prefiero no decir</option>
+              <option>Menos de $20,000</option>
+              <option>Entre $20,000 y $60,000</option>
+              <option>Entre $60,000 y $100,000</option>
+              <option>Más de $100,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensaje (Opcional)</label>
+            <textarea class="form-input form-textarea" id="cf-msg" placeholder="Cuéntanos más sobre tu situación..."></textarea>
+          </div>
+          <div class="form-submit-row">
+            <p class="form-privacy">🔒 Tus datos están protegidos. No los compartimos con terceros.</p>
+            <button class="btn btn-primary" onclick="submitContact(event)">Enviar mensaje →</button>
+          </div>
+        </div>
+        <div class="form-success" id="contactSuccess">
+          <div class="form-success-icon">🎉</div>
+          <h4>¡Mensaje recibido!</h4>
+          <p>Un asesor de FinZür se pondrá en contacto contigo en las próximas 24 horas hábiles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-contacto -->
+
+<!-- FOOTER (shared) -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="cursor:pointer" onclick="navigate('home')">
+          <div class="nav-logo-mark" style="background:rgba(45,212,163,0.15);padding:5px;"><svg width="22" height="26" viewBox="0 0 82 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="28" y1="4" x2="28" y2="62" stroke="#F8F7F3" stroke-width="11" stroke-linecap="round"/>
+  <path d="M28,62 Q28,88 54,88" fill="none" stroke="#F8F7F3" stroke-width="11" stroke-linecap="round"/>
+  <line x1="54" y1="88" x2="54" y2="24" stroke="#2DD4A3" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="54" cy="13" r="12" fill="#2DD4A3"/>
+  <circle cx="54" cy="13" r="5" fill="#F8F7F3"/>
+</svg></div>
+          <span class="nav-logo-name" style="color:var(--cream);">Fin<span>Z</span>ür</span>
+        </div>
+        <p>De la deuda al patrimonio. La plataforma financiera que te acompaña en cada etapa de tu vida económica.</p>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <span style="background:rgba(45,212,163,0.1);color:var(--mint);font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px">SOFOM regulada</span>
+          <span style="background:rgba(45,212,163,0.1);color:var(--mint);font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px">CNBV</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Productos</h5>
+        <ul>
+          <li><button onclick="navigate('productos')">FinZür Reset</button></li>
+          <li><button onclick="navigate('productos')">FinZür Protect</button></li>
+          <li><button onclick="navigate('productos')">FinZür Growth</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><button onclick="navigate('sobre')">Sobre FinZür</button></li>
+          <li><button onclick="navigate('como-funciona')">Cómo funciona</button></li>
+          <li><button onclick="navigate('recursos')">Recursos</button></li>
+          <li><button onclick="navigate('contacto')">Contacto</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><button>Términos y condiciones</button></li>
+          <li><button>Aviso de privacidad</button></li>
+          <li><button>CAT y tasas</button></li>
+          <li><button>CONDUSEF</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 FinZür Technologies SAPI de CV SOFOM ENR. Todos los derechos reservados.</span>
+      <div class="footer-legal">
+        <button>Privacidad</button>
+        <button>Términos</button>
+        <button>Cookies</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCTA">
+  <span class="sticky-cta-text"><strong>¿Deudas en tarjetas?</strong> Calcula tu plan gratis</span>
+  <button class="btn btn-mint btn-sm" onclick="navigate('home');setTimeout(scrollToCalc,300)">Calcular ahora →</button>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ══════════════════════════════════════
+   ROUTER
+══════════════════════════════════════ */
+let currentPage = 'home';
+
+function navigate(page) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active', 'page-enter');
+  });
+  // Show target
+  const target = document.getElementById('page-' + page);
+  if (!target) return;
+  target.classList.add('active', 'page-enter');
+  currentPage = page;
+  // Update nav
+  document.querySelectorAll('[data-page]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === page);
+  });
+  // Scroll top
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  // Trigger reveals
+  setTimeout(triggerReveals, 100);
+}
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+function triggerReveals() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('#page-' + currentPage + ' .reveal:not(.in)').forEach(el => observer.observe(el));
+}
+// Initial trigger
+setTimeout(triggerReveals, 200);
+
+/* ══════════════════════════════════════
+   NAV SCROLL EFFECT
+══════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+  // Sticky CTA
+  const cta = document.getElementById('stickyCTA');
+  cta.classList.toggle('show', window.scrollY > 500 && currentPage === 'home');
+});
+
+/* ══════════════════════════════════════
+   MOBILE NAV
+══════════════════════════════════════ */
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+/* ══════════════════════════════════════
+   SCROLL TO CALCULATOR
+══════════════════════════════════════ */
+function scrollToCalc() {
+  if (currentPage !== 'home') { navigate('home'); setTimeout(scrollToCalc, 500); return; }
+  const el = document.getElementById('calculadora');
+  if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════════════
+   CALCULATOR v4 — Full narrative
+══════════════════════════════════════ */
+let fzScore = 27, fzMonths = 18;
+
+const CARD_NAMES = {
+  '61':'BBVA Azul','58':'BBVA Oro','52':'BBVA Platinum',
+  '67':'Citibanamex Simplicity','55':'Citibanamex Oro','50':'Citibanamex Platinum',
+  '68':'Santander Free','64':'Santander LikeU','60':'Santander Aeroméxico',
+  '65':'HSBC 2Now','62':'HSBC Zero',
+  '55':'American Express Gold','48':'American Express Platinum',
+  '72':'Nu','78':'RappiCard','65':'Otra tarjeta'
+};
+
+function pickScore(btn) {
+  document.querySelectorAll('#scorePills .c-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  fzScore = parseFloat(btn.dataset.rate);
+  // Auto-recalc if results already showing
+  if (document.getElementById('calcOutput').classList.contains('show')) runCalc();
+}
+function pickPlan(btn) {
+  document.querySelectorAll('#planPills .c-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  fzMonths = parseInt(btn.dataset.months);
+  if (document.getElementById('calcOutput').classList.contains('show')) runCalc();
+}
+
+function fmx(n) { return '$' + Math.round(n).toLocaleString('es-MX'); }
+function pmt(P, ar, n) {
+  const r = ar / 100 / 12;
+  if (!r) return P / n;
+  const f = Math.pow(1 + r, n);
+  return P * (r * f) / (f - 1);
+}
+function tInt(P, ar, n) { return pmt(P, ar, n) * n - P; }
+function eFund(monthly, n) {
+  const r = 0.09 / 12;
+  return monthly * ((Math.pow(1 + r, n) - 1) / r);
+}
+
+// Minimum payment simulator: 5% of balance, min $200
+function minPaySimulator(debt, bankRate) {
+  const r = bankRate / 100 / 12;
+  let balance = debt;
+  let months  = 0;
+  let totalPaid = 0;
+  while (balance > 1 && months < 600) {
+    balance  = balance * (1 + r);
+    const mp = Math.max(balance * 0.05, 200);
+    const pay = Math.min(mp, balance);
+    balance   -= pay;
+    totalPaid += pay;
+    months++;
+  }
+  return { months, totalPaid };
+}
+
+// Remaining balance at month m using amortization
+function remainingBalance(P, ar, n, m) {
+  const r = ar / 100 / 12;
+  if (!r) return P * (1 - m / n);
+  return P * (Math.pow(1 + r, n) - Math.pow(1 + r, m)) / (Math.pow(1 + r, n) - 1);
+}
+
+function runCalc() {
+  const cardSel = document.getElementById('calcCard');
+  const cardRate = parseFloat(cardSel.value) || 65;
+  const cardName = cardSel.options[cardSel.selectedIndex].text.replace(/\s*\(\d+%\)/, '');
+  const debt     = Math.min(parseFloat(document.getElementById('calcDebt').value) || 0, 999999);
+
+  if (debt <= 0) { calcError('Ingresa el monto de tu deuda.'); return; }
+
+  const m  = fzMonths;
+  const fr = fzScore;
+
+  // FinZür plan
+  const fzPmt  = pmt(debt, fr, m);
+  const fzInt  = tInt(debt, fr, m);
+
+  // Bank (same term)
+  const bkInt  = tInt(debt, cardRate, m);
+  const saved  = Math.max(bkInt - fzInt, 0);
+  const pct    = bkInt > 0 ? (saved / bkInt) * 100 : 0;
+
+  // Emergency fund: 20% of monthly payment
+  const fundMonthly = fzPmt * 0.20;
+  const fund        = eFund(fundMonthly, m);
+
+  // Minimum payment shock
+  const shock = minPaySimulator(debt, cardRate);
+  const shockYears = (shock.months / 12).toFixed(1);
+  const shockExtra = shock.totalPaid - debt;
+
+  // ── Update DOM ──
+  document.getElementById('r-savings').textContent = fmx(saved);
+  document.getElementById('r-pct').textContent     = '(' + pct.toFixed(0) + '%)';
+  document.getElementById('r-sdesc').textContent   = 'de ahorro en intereses refinanciando ' + fmx(debt) + ' con FinZür';
+
+  document.getElementById('chart-int-bank').textContent = fmx(bkInt);
+  document.getElementById('chart-int-fz').textContent   = fmx(fzInt);
+  document.getElementById('chart-rate-bank').textContent = 'Tasa ' + Math.round(cardRate) + '%';
+  document.getElementById('chart-rate-fz').textContent   = 'Tasa ' + fr + '%';
+  document.getElementById('chart-name-bank').textContent = cardName;
+
+  document.getElementById('r-total').textContent    = fmx(debt);
+  document.getElementById('r-monthly').textContent  = fmx(fzPmt);
+  document.getElementById('r-duration').textContent = m + ' meses';
+  document.getElementById('r-rate').textContent     = fr + '%';
+  document.getElementById('r-fund').textContent     = fmx(fund);
+
+  document.getElementById('r-min-years').textContent = shockYears + ' años';
+  document.getElementById('r-min-total').textContent = fmx(shock.totalPaid);
+  document.getElementById('r-min-extra').textContent = fmx(shockExtra);
+
+  // Animate bars
+  const MH = 180, fH = Math.max(Math.round((fzInt / bkInt) * MH), 20);
+  setTimeout(() => {
+    document.getElementById('chart-bar-bank').style.height = MH + 'px';
+    document.getElementById('chart-bar-fz').style.height   = fH + 'px';
+  }, 80);
+
+  // Show results
+  document.getElementById('calcPlaceholder').style.display = 'none';
+  const out = document.getElementById('calcOutput');
+  out.classList.add('show');
+  out.style.display = 'flex';
+
+  // Build timeline
+  buildTimeline(debt, fzPmt, fundMonthly, fund, m, fr, cardRate, fzInt, saved);
+
+  if (window.innerWidth < 900) {
+    setTimeout(() => document.getElementById('calcResults').scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+  }
+}
+
+function buildTimeline(debt, monthlyPmt, fundMonthly, fundTotal, months, fzRate, cardRate, fzInt, saved) {
+  const mid = Math.ceil(months / 2);
+
+  const debtAtMid   = remainingBalance(debt, fzRate, months, mid);
+  const fundAtMid   = eFund(fundMonthly, mid);
+  const debtAtEnd   = 0;
+
+  // "Después del plan" — if user keeps investing same amount 1 year more
+  const extraFund   = eFund(monthlyPmt, 12); // redirect full pmt for 1 year
+
+  const items = [
+    {
+      period: 'Hoy',
+      icon:   '💳',
+      head:   'Deuda con tarjeta',
+      debt:   fmx(debt),
+      fund:   null,
+      desc:   'Tasa ' + Math.round(cardRate) + '% anual. Pagando solo el mínimo podrías tardar más de ' + Math.round(months * 2.5 / 12) + ' años.',
+      active: false
+    },
+    {
+      period: 'Inicio del plan',
+      icon:   '📋',
+      head:   'Se consolida la deuda',
+      debt:   fmx(debt),
+      fund:   fmx(fundMonthly) + '/mes',
+      desc:   'Un solo pago de ' + fmx(monthlyPmt) + '/mes. El 20% va a tu fondo.',
+      active: true
+    },
+    {
+      period: 'Mes ' + mid,
+      icon:   '📉',
+      head:   'Punto medio del plan',
+      debt:   fmx(debtAtMid),
+      fund:   fmx(fundAtMid),
+      desc:   'Tu deuda baja y tu fondo crece. El progreso es visible.',
+      active: false
+    },
+    {
+      period: 'Mes ' + months,
+      icon:   '🎯',
+      head:   '¡Deuda liquidada!',
+      debt:   '$0',
+      fund:   fmx(fundTotal),
+      desc:   'Eliminaste ' + fmx(fzInt) + ' en intereses. Tienes tu fondo de emergencia.',
+      active: false
+    },
+    {
+      period: 'Después del plan',
+      icon:   '🚀',
+      head:   'Construye patrimonio',
+      debt:   '$0',
+      fund:   '+' + fmx(extraFund) + '/año',
+      desc:   'Redirige tu pago mensual a inversión y empieza a construir riqueza real.',
+      active: false
+    }
+  ];
+
+  const container = document.getElementById('timelineItems');
+  container.innerHTML = items.map(item => `
+    <div class="c-tl-item ${item.active ? 'tl-active' : ''}">
+      <div class="c-tl-node">${item.icon}</div>
+      <div class="c-tl-badge">
+        <div class="c-tl-period">${item.period}</div>
+        <div class="c-tl-head">${item.head}</div>
+        ${item.debt  ? `<div class="c-tl-debt">Deuda: ${item.debt}</div>` : ''}
+        ${item.fund  ? `<div class="c-tl-fund">Fondo: ${item.fund}</div>` : ''}
+        <div class="c-tl-desc">${item.desc}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const tl = document.getElementById('calcTimeline');
+  tl.classList.add('show');
+  tl.style.display = 'block';
+}
+
+function calcError(msg) {
+  const btn = document.querySelector('.c-btn');
+  const orig = btn.textContent;
+  btn.textContent = msg;
+  btn.style.background = 'rgba(255,80,80,.25)';
+  btn.style.color = '#ffcccc';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 3000);
+}
+
+/* ══════════════════════════════════════
+   CONTACT FORM
+══════════════════════════════════════ */
+function submitContact(e) {
+  e.preventDefault();
+  const name  = document.getElementById('cf-name').value.trim();
+  const phone = document.getElementById('cf-phone').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  if (!name || !phone || !email) {
+    const btn = e.target;
+    btn.textContent = 'Completa nombre, teléfono y correo';
+    btn.style.background = '#c44040';
+    setTimeout(() => { btn.textContent = 'Enviar mensaje →'; btn.style.background = ''; }, 3000);
+    return;
+  }
+  e.target.textContent = 'Enviando...';
+  e.target.disabled = true;
+  setTimeout(() => {
+    document.getElementById('contactFormContent').style.display = 'none';
+    document.getElementById('contactSuccess').style.display = 'block';
+  }, 1200);
+}
+
+/* ══════════════════════════════════════
+   FILTER PILLS (recursos)
+══════════════════════════════════════ */
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', function() {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+
+/* ══════════════════════════════════════
+   RETIREMENT CALCULATOR
+══════════════════════════════════════ */
+function calcRetiro() {
+  const edad   = parseInt(document.getElementById('retiro-edad').value) || 0;
+  const ahorro = parseFloat(document.getElementById('retiro-ahorro').value) || 0;
+
+  if (edad < 18 || edad >= 65) { retiroErr('Ingresa una edad entre 18 y 64 años.'); return; }
+  if (ahorro <= 0) { retiroErr('Ingresa un ahorro mensual mayor a $0.'); return; }
+
+  const years  = 65 - edad;
+  const months = years * 12;
+  const r      = 0.11 / 12; // 11% anual mensualizado
+
+  // Valor futuro de anualidad: FV = PMT × ((1+r)^n − 1) / r
+  const fv       = ahorro * ((Math.pow(1 + r, months) - 1) / r);
+  const aportado = ahorro * months;
+  const intereses = fv - aportado;
+  const pctAport  = Math.round((aportado / fv) * 100);
+  const pctInt    = 100 - pctAport;
+
+  function fm(n) { return '$' + Math.round(n).toLocaleString('es-MX'); }
+
+  // Update DOM
+  document.getElementById('retiro-total-display').textContent  = fm(fv);
+  document.getElementById('retiro-sb-desc').textContent        = 'acumulados a tus 65 años · ' + years + ' años de interés compuesto al 11%';
+  document.getElementById('retiro-aportado').textContent       = fm(aportado);
+  document.getElementById('retiro-intereses').textContent      = fm(intereses);
+  document.getElementById('retiro-years').textContent          = years + ' años';
+  document.getElementById('retiro-acumulado').textContent      = fm(fv);
+  document.getElementById('retiro-pct-aportado').textContent   = pctAport + '%';
+  document.getElementById('retiro-pct-intereses').textContent  = pctInt + '%';
+
+  // Animate bar (width = % aportado, rest is interest color gradient)
+  setTimeout(() => { document.getElementById('retiro-bar').style.width = pctAport + '%'; }, 80);
+
+  // Show results
+  document.getElementById('retiro-placeholder').style.display = 'none';
+  const res = document.getElementById('retiro-results');
+  res.classList.add('show');
+  res.style.display = 'flex';
+
+  if (window.innerWidth < 900) {
+    setTimeout(() => {
+      document.getElementById('retiro-results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+  }
+}
+
+function retiroErr(msg) {
+  const btn = document.querySelector('.retiro-btn');
+  const orig = btn.textContent;
+  btn.textContent = msg;
+  btn.style.background = 'rgba(255,80,80,.25)';
+  btn.style.color = '#ffcccc';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 3000);
+}
+
+/* ══════════════════════════════════════
+   CALCULADORA PPR — ISR 2026
+   Art. 151 Fracc. V LISR · Personas Físicas
+══════════════════════════════════════ */
+(function() {
+  const UMA_ANUAL = 42794.64;
+  const TOPE_5UMA = 5 * UMA_ANUAL; // 213,973.20
+
+  const TARIFA = [
+    { li: 0.01,        ls: 10135.11,    cuota: 0.00,        tasa: 0.0192 },
+    { li: 10135.12,    ls: 86022.11,    cuota: 194.59,      tasa: 0.064  },
+    { li: 86022.12,    ls: 151176.19,   cuota: 5051.37,     tasa: 0.1088 },
+    { li: 151176.20,   ls: 175735.66,   cuota: 12140.13,    tasa: 0.16   },
+    { li: 175735.67,   ls: 210403.69,   cuota: 16069.64,    tasa: 0.1792 },
+    { li: 210403.70,   ls: 424353.97,   cuota: 22282.14,    tasa: 0.2136 },
+    { li: 424353.98,   ls: 668840.14,   cuota: 67981.92,    tasa: 0.2352 },
+    { li: 668840.15,   ls: 1276925.98,  cuota: 125485.07,   tasa: 0.30   },
+    { li: 1276925.99,  ls: 1702567.97,  cuota: 307910.81,   tasa: 0.32   },
+    { li: 1702567.98,  ls: 5107703.92,  cuota: 444116.23,   tasa: 0.34   },
+    { li: 5107703.93,  ls: Infinity,    cuota: 1601862.46,  tasa: 0.35   },
+  ];
+
+  function calcISR(base) {
+    if (base <= 0) return { isr: 0, tasa: 0 };
+    const r = TARIFA.find(r => base >= r.li && base <= r.ls);
+    if (!r) return { isr: 0, tasa: 0 };
+    return { isr: Math.max(0, r.cuota + (base - r.li) * r.tasa), tasa: r.tasa };
+  }
+
+  function calcDeduccion(ing, ap) {
+    const topePct = ing * 0.10;
+    const tope = Math.min(topePct, TOPE_5UMA);
+    const deducible = Math.min(ap, tope);
+    return { deducible, noDeducible: Math.max(0, ap - deducible), tope };
+  }
+
+  function fmx(n) {
+    return '$' + Math.round(n).toLocaleString('es-MX');
+  }
+  function fmxD(n) {
+    return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2 }).format(n);
+  }
+  function fPct(n) { return (n * 100).toFixed(2) + '%'; }
+
+  function parseRaw(el) {
+    return parseFloat((el.value || '').replace(/[^0-9.]/g, '')) || 0;
+  }
+
+  // ── Money input formatting ──
+  window.pprFmtMoney = function(el) {
+    const raw = el.value.replace(/[^0-9]/g, '');
+    const n = parseInt(raw, 10) || 0;
+    el.value = n > 0 ? n.toLocaleString('es-MX') : '';
+    el.dataset.raw = n;
+  };
+  window.pprMoneyFocus = function(el) {
+    const n = parseInt(el.dataset.raw || '0', 10);
+    el.value = n > 0 ? n.toString() : '';
+  };
+  window.pprMoneyBlur = function(el) {
+    const n = parseInt(el.dataset.raw || el.value.replace(/[^0-9]/g, '') || '0', 10) || 0;
+    el.dataset.raw = n;
+    el.value = n > 0 ? n.toLocaleString('es-MX') : '';
+  };
+
+  // ── Regime warnings ──
+  const AVISOS = {
+    resico:        { tipo: 'warning', texto: 'Tu régimen puede tener reglas especiales. Esta calculadora es solo una referencia general para RESICO. Los resultados pueden variar.' },
+    actividad:     { tipo: 'info',    texto: 'Estimación simplificada. El resultado real puede variar por deducciones autorizadas, pagos provisionales y otros factores de tu régimen.' },
+    arrendamiento: { tipo: 'info',    texto: 'Estimación simplificada. El resultado real puede variar por deducciones autorizadas y pagos provisionales.' },
+    otro:          { tipo: 'info',    texto: 'Estimación de referencia general. Consulta a un asesor fiscal para un cálculo adaptado a tu régimen.' },
+  };
+
+  window.pprRegChange = function() {
+    const reg = document.getElementById('ppr-regimen').value;
+    const avEl = document.getElementById('ppr-aviso-regimen');
+    const a = AVISOS[reg];
+    if (a) {
+      avEl.className = 'ppr-alert ' + (a.tipo === 'warning' ? 'ppr-alert-warning' : 'ppr-alert-info');
+      avEl.innerHTML = '<span style="flex-shrink:0">' + (a.tipo === 'warning' ? '⚠' : 'ℹ') + '</span><span>' + a.texto + '</span>';
+      avEl.style.display = 'flex';
+    } else {
+      avEl.style.display = 'none';
+    }
+  };
+
+  // ── Validate ──
+  function validar() {
+    let ok = true;
+    function err(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.style.display = msg ? 'block' : 'none'; if (msg) ok = false; }
+    err('ppr-err-regimen',   !document.getElementById('ppr-regimen').value ? 'Selecciona un régimen fiscal.' : '');
+    const ing = parseRaw(document.getElementById('ppr-ingreso'));
+    err('ppr-err-ingreso',   ing <= 0 ? 'Ingresa un monto mayor a cero.' : '');
+    const ap = parseRaw(document.getElementById('ppr-aportacion'));
+    err('ppr-err-aportacion', ap < 0 ? 'No se permiten valores negativos.' : '');
+    return ok;
+  }
+
+  // ── Main calculate ──
+  window.pprCalcular = function() {
+    if (!validar()) return;
+
+    const reg = document.getElementById('ppr-regimen').value;
+    const ing = parseRaw(document.getElementById('ppr-ingreso'));
+    const ap  = parseRaw(document.getElementById('ppr-aportacion'));
+    const ret = parseRaw(document.getElementById('ppr-retenido'));
+    const tieneRet = document.getElementById('ppr-retenido').value.trim() !== '' && ret > 0;
+
+    const { deducible, noDeducible, tope } = calcDeduccion(ing, ap);
+    const { isr: isrA, tasa: tasaM } = calcISR(ing);
+    const { isr: isrD } = calcISR(Math.max(0, ing - deducible));
+    const ahorro = isrA - isrD;
+    const tasaEf = ing > 0 ? isrA / ing : 0;
+    const devol  = tieneRet ? Math.min(ahorro, ret) : null;
+
+    // Show results section
+    const resEl = document.getElementById('ppr-results');
+    resEl.classList.add('show');
+    document.getElementById('ppr-reset-btn').style.display = '';
+
+    // Results aviso
+    const ra = document.getElementById('ppr-results-aviso');
+    const a = AVISOS[reg];
+    if (a && a.tipo === 'warning') {
+      ra.innerHTML = '<span>⚠</span><span>' + a.texto + '</span>';
+      ra.style.display = 'flex';
+    } else { ra.style.display = 'none'; }
+
+    // Narrativa
+    let narr = '';
+    narr += '<p class="ppr-np">Actualmente estimamos que pagas aproximadamente <strong>' + fmxD(isrA) + '</strong> de ISR al año, lo que representa una tasa efectiva de <strong>' + fPct(tasaEf) + '</strong>.</p>';
+    narr += '<p class="ppr-np">Si aportas <strong>' + fmxD(ap) + '</strong> anuales a tu PPR, podrías hacer deducible hasta <strong>' + fmxD(deducible) + '</strong>.</p>';
+    narr += '<p class="ppr-np">Con esa aportación, tu ISR estimado bajaría de <strong>' + fmxD(isrA) + '</strong> a <strong>' + fmxD(isrD) + '</strong>.</p>';
+    narr += '<div class="ppr-highlight">Tu ahorro fiscal estimado sería de <strong>' + fmxD(ahorro) + '</strong></div>';
+    if (tieneRet && devol !== null) {
+      narr += '<p class="ppr-np">Si durante el año ya te retuvieron o pagaste suficiente ISR, tu devolución potencial podría ser de hasta <strong>' + fmxD(devol) + '</strong>.</p>';
+    }
+    if (!tieneRet) {
+      narr += '<p class="ppr-note">No capturaste ISR retenido o pagado, por lo que el ahorro fiscal mostrado es teórico. La devolución real depende del ISR efectivamente retenido o pagado durante el año.</p>';
+    }
+    if (noDeducible > 0) {
+      narr += '<p class="ppr-np">De tu aportación, <strong>' + fmxD(deducible) + '</strong> sí serían deducibles y <strong style="color:#f59e0b">' + fmxD(noDeducible) + '</strong> quedarían fuera del tope deducible.</p>';
+    }
+    document.getElementById('ppr-narrative').innerHTML = narr;
+
+    // Metric cards
+    const cards = [
+      { icon: '📊', label: 'ISR actual estimado', value: fmxD(isrA), sub: 'Sin aportación PPR', accent: false },
+      { icon: '📉', label: 'ISR con PPR', value: fmxD(isrD), sub: 'Con tu aportación', accent: true },
+      { icon: '💰', label: 'Ahorro fiscal estimado', value: fmxD(ahorro), sub: tieneRet ? '' : 'Ahorro teórico', accent: true },
+      ...(tieneRet && devol !== null ? [{ icon: '🏦', label: 'Devolución potencial', value: fmxD(devol), sub: 'Sujeta a validación SAT', accent: true }] : []),
+      { icon: '📐', label: 'Tope máximo deducible', value: fmxD(tope), sub: '10% ingreso o 5 UMA', accent: false },
+      { icon: '📈', label: 'Tasa efectiva actual', value: fPct(tasaEf), sub: 'ISR / ingreso', accent: false },
+      { icon: '⚡', label: 'Tasa marginal', value: fPct(tasaM), sub: 'Rango de ingreso', accent: false },
+    ];
+    document.getElementById('ppr-cards').innerHTML = cards.map(c =>
+      '<div class="ppr-result-card">' +
+      '<div class="ppr-rc-label">' + (c.icon ? c.icon + ' ' : '') + c.label + '</div>' +
+      '<div class="ppr-rc-value' + (c.accent ? ' accent' : '') + '">' + c.value + '</div>' +
+      (c.sub ? '<div class="ppr-rc-sub">' + c.sub + '</div>' : '') +
+      '</div>'
+    ).join('');
+
+    // Bars
+    const pctD = isrA > 0 ? Math.max(3, Math.round((isrD / isrA) * 100)) : 0;
+    document.getElementById('ppr-cmp-antes').textContent   = fmxD(isrA);
+    document.getElementById('ppr-cmp-despues').textContent = fmxD(isrD);
+    document.getElementById('ppr-ahorro-tag').textContent  = '-' + fmxD(ahorro);
+    setTimeout(() => {
+      document.getElementById('ppr-bar-antes').style.width   = '100%';
+      document.getElementById('ppr-bar-despues').style.width = pctD + '%';
+    }, 80);
+
+    // Scroll
+    setTimeout(() => {
+      document.getElementById('ppr-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+  };
+
+  window.pprReset = function() {
+    ['ppr-ingreso','ppr-retenido','ppr-aportacion'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = ''; el.dataset.raw = '0';
+    });
+    document.getElementById('ppr-regimen').value = '';
+    document.getElementById('ppr-aviso-regimen').style.display = 'none';
+    document.getElementById('ppr-results').classList.remove('show');
+    document.getElementById('ppr-reset-btn').style.display = 'none';
+    ['ppr-err-regimen','ppr-err-ingreso','ppr-err-aportacion','ppr-err-retenido'].forEach(id => {
+      document.getElementById(id).style.display = 'none';
+    });
+  };
+})();
+
+/* ══════════════════════════════════════
+   INITIAL SETUP
+══════════════════════════════════════ */
+// Set initial nav active state
+document.querySelector('[data-page="home"]').classList.add('active');
+</script>
+</body>
+</html>
